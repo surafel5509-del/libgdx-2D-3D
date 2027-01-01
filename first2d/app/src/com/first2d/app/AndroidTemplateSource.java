@@ -34,8 +34,7 @@ public final class AndroidTemplateSource implements TemplateSource {
 			if (resourcePath == null || !resourcePath.endsWith("/.gitignore")) {
 				throw original;
 			}
-			String alias = resourcePath.substring(0, resourcePath.length() - ".gitignore".length())
-				+ "gitignore.template";
+			String alias = resourcePath.substring(0, resourcePath.length() - ".gitignore".length()) + "gitignore.template";
 			return assets.open("templates/" + alias);
 		}
 	}
