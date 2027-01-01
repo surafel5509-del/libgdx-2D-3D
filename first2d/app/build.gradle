@@ -54,12 +54,6 @@ android {
 			assets.srcDirs = ["assets", "../core/resources"]
 		}
 	}
-
-	// FIRST2D is a code editor: it must keep working with large projects on
-	// devices with little heap.
-	dexOptions {
-		javaMaxHeapSize "2g"
-	}
 }
 
 dependencies {
