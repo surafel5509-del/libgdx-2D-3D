@@ -1,3 +1,4 @@
+
 package com.first2d.core.engine;
 
 import static org.junit.Assert.assertEquals;
@@ -16,17 +17,17 @@ public class EngineLifecycleTest {
 	private GameContext context;
 
 	@Before
-	public void setUp() {
+	public void setUp () {
 		context = new GameContext(null);
 	}
 
 	@After
-	public void tearDown() {
+	public void tearDown () {
 		context.dispose();
 	}
 
 	@Test
-	public void sceneManagerDrivesLifecycleAndDisposesReplacedScenes() {
+	public void sceneManagerDrivesLifecycleAndDisposesReplacedScenes () {
 		SceneManager manager = new SceneManager(context);
 		RecordingScene first = new RecordingScene(context);
 		manager.setScene(first);
@@ -57,7 +58,7 @@ public class EngineLifecycleTest {
 	}
 
 	@Test
-	public void componentOwnershipIsAtomicAndUpdatesRespectActiveState() {
+	public void componentOwnershipIsAtomicAndUpdatesRespectActiveState () {
 		GameObject first = new GameObject("first");
 		GameObject second = new GameObject("second");
 		RecordingComponent component = new RecordingComponent();
@@ -84,11 +85,11 @@ public class EngineLifecycleTest {
 	}
 
 	@Test
-	public void failedAttachDoesNotLeavePartialOwnership() {
+	public void failedAttachDoesNotLeavePartialOwnership () {
 		GameObject object = new GameObject("object");
 		Component failing = new Component() {
 			@Override
-			protected void onAttach(GameObject owner) {
+			protected void onAttach (GameObject owner) {
 				throw new IllegalStateException("attachment failed");
 			}
 		};
@@ -103,7 +104,7 @@ public class EngineLifecycleTest {
 	}
 
 	@Test
-	public void transformUsesMutablePositionScaleAndRotation() {
+	public void transformUsesMutablePositionScaleAndRotation () {
 		Transform transform = new Transform();
 		transform.setPosition(2f, 3f).moveBy(4f, -1f).rotateBy(45f).setScale(2f);
 		assertEquals(6f, transform.getPosition().x, 0.0001f);
@@ -119,27 +120,27 @@ public class EngineLifecycleTest {
 		int resumes;
 		int disposes;
 
-		RecordingScene(GameContext context) {
+		RecordingScene (GameContext context) {
 			super(context);
 		}
 
 		@Override
-		protected void onCreate() {
+		protected void onCreate () {
 			creates++;
 		}
 
 		@Override
-		protected void onRender(float deltaTime) {
+		protected void onRender (float deltaTime) {
 			renders++;
 		}
 
 		@Override
-		protected void onResume() {
+		protected void onResume () {
 			resumes++;
 		}
 
 		@Override
-		protected void onDispose() {
+		protected void onDispose () {
 			disposes++;
 		}
 	}
@@ -149,12 +150,12 @@ public class EngineLifecycleTest {
 		int detaches;
 
 		@Override
-		public void update(GameContext context, float deltaTime) {
+		public void update (GameContext context, float deltaTime) {
 			updates++;
 		}
 
 		@Override
-		protected void onDetach(GameObject owner) {
+		protected void onDetach (GameObject owner) {
 			detaches++;
 		}
 	}

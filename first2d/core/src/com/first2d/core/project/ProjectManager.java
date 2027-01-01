@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — project lifecycle and recent-project management.
  ******************************************************************************/
+
 package com.first2d.core.project;
 
 import java.io.File;
@@ -25,11 +26,11 @@ public class ProjectManager {
 	private final RecentProjectStore recents;
 	private final Map<String, ProjectSession> openProjects = new LinkedHashMap<String, ProjectSession>();
 
-	public ProjectManager(File workspace) throws IOException {
+	public ProjectManager (File workspace) throws IOException {
 		this(workspace, new ProjectCreator(), new ProjectValidator());
 	}
 
-	public ProjectManager(File workspace, ProjectCreator creator, ProjectValidator validator) throws IOException {
+	public ProjectManager (File workspace, ProjectCreator creator, ProjectValidator validator) throws IOException {
 		if (workspace == null || creator == null || validator == null) {
 			throw new IllegalArgumentException("workspace, creator and validator are required");
 		}
@@ -40,20 +41,20 @@ public class ProjectManager {
 		this.recents = new RecentProjectStore(this.workspace);
 	}
 
-	public File workspace() {
+	public File workspace () {
 		return workspace;
 	}
 
-	public ProjectValidator validator() {
+	public ProjectValidator validator () {
 		return validator;
 	}
 
-	public ProjectSession createProject(ProjectSettings settings) throws IOException {
+	public ProjectSession createProject (ProjectSettings settings) throws IOException {
 		File created = creator.create(settings, workspace);
 		return openProject(created);
 	}
 
-	public ProjectSession openProject(File projectRoot) throws IOException {
+	public ProjectSession openProject (File projectRoot) throws IOException {
 		File root = requireInsideWorkspace(projectRoot);
 		String key = key(root);
 		ProjectSession existing = openProjects.get(key);
@@ -75,7 +76,7 @@ public class ProjectManager {
 		return session;
 	}
 
-	public boolean closeProject(File projectRoot) throws IOException {
+	public boolean closeProject (File projectRoot) throws IOException {
 		ProjectSession session = openProjects.remove(key(requireInsideWorkspace(projectRoot)));
 		if (session == null) {
 			return false;
@@ -84,23 +85,23 @@ public class ProjectManager {
 		return true;
 	}
 
-	public void closeAll() {
+	public void closeAll () {
 		for (ProjectSession session : openProjects.values()) {
 			session.close();
 		}
 		openProjects.clear();
 	}
 
-	public List<ProjectSession> openProjects() {
+	public List<ProjectSession> openProjects () {
 		return new ArrayList<ProjectSession>(openProjects.values());
 	}
 
-	public List<RecentProject> recentProjects() throws IOException {
+	public List<RecentProject> recentProjects () throws IOException {
 		return recents.load();
 	}
 
 	/** Renames both the directory and the display name in project metadata. */
-	public ProjectSession renameProject(File projectRoot, String newName) throws IOException {
+	public ProjectSession renameProject (File projectRoot, String newName) throws IOException {
 		validateNewName(newName);
 		File source = requireInsideWorkspace(projectRoot);
 		File destination = new File(source.getParentFile(), newName);
@@ -141,7 +142,7 @@ public class ProjectManager {
 		}
 	}
 
-	private void rollbackRename(File source, File destination, ProjectMetadata original, boolean moved) {
+	private void rollbackRename (File source, File destination, ProjectMetadata original, boolean moved) {
 		try {
 			if (moved && destination.exists()) {
 				validator.writeMetadata(destination, original);
@@ -157,7 +158,7 @@ public class ProjectManager {
 	}
 
 	/** Copies a project without build caches or secrets, then writes new metadata. */
-	public File duplicateProject(File projectRoot, String newName) throws IOException {
+	public File duplicateProject (File projectRoot, String newName) throws IOException {
 		validateNewName(newName);
 		File source = requireInsideWorkspace(projectRoot);
 		File destination = new File(source.getParentFile(), newName);
@@ -170,7 +171,7 @@ public class ProjectManager {
 		try {
 			copyProjectTree(source, source, destination);
 			ProjectMetadata copy = original.copy().name(newName).archived(false).createdAt(System.currentTimeMillis())
-					.modifiedAt(System.currentTimeMillis());
+				.modifiedAt(System.currentTimeMillis());
 			validator.writeMetadata(destination, copy);
 			validator.requireValid(destination);
 			complete = true;
@@ -183,10 +184,10 @@ public class ProjectManager {
 	}
 
 	/** Deletes a complete project directory after its metadata has been verified. */
-	public void deleteProject(File projectRoot) throws IOException {
+	public void deleteProject (File projectRoot) throws IOException {
 		File root = requireInsideWorkspace(projectRoot);
-		if (root.equals(workspace) || !new File(root, ProjectMetadata.FILE_PATH).isFile()
-				&& !new File(root, ProjectMetadata.LEGACY_FILE_PATH).isFile()) {
+		if (root.equals(workspace)
+			|| !new File(root, ProjectMetadata.FILE_PATH).isFile() && !new File(root, ProjectMetadata.LEGACY_FILE_PATH).isFile()) {
 			throw new IOException("Refusing to delete a directory that is not a FIRST2D project");
 		}
 		closeProject(root);
@@ -194,7 +195,7 @@ public class ProjectManager {
 		recents.remove(root.getPath());
 	}
 
-	public ProjectMetadata archiveProject(File projectRoot, boolean archived) throws IOException {
+	public ProjectMetadata archiveProject (File projectRoot, boolean archived) throws IOException {
 		File root = requireInsideWorkspace(projectRoot);
 		ProjectMetadata metadata = validator.readMetadata(root).copy().archived(archived).touch();
 		validator.writeMetadata(root, metadata);
@@ -206,7 +207,7 @@ public class ProjectManager {
 		return metadata;
 	}
 
-	private File requireInsideWorkspace(File projectRoot) throws IOException {
+	private File requireInsideWorkspace (File projectRoot) throws IOException {
 		if (projectRoot == null) {
 			throw new IOException("Project root is required");
 		}
@@ -217,19 +218,18 @@ public class ProjectManager {
 		return root;
 	}
 
-	private static void validateNewName(String newName) throws IOException {
+	private static void validateNewName (String newName) throws IOException {
 		if (newName == null || newName.length() == 0 || newName.length() > ProjectSettings.MAX_NAME_LENGTH
-				|| !ProjectSettings.PROJECT_NAME_PATTERN.matcher(newName).matches()
-				|| !newName.equals(newName.trim())) {
+			|| !ProjectSettings.PROJECT_NAME_PATTERN.matcher(newName).matches() || !newName.equals(newName.trim())) {
 			throw new IOException("Invalid project name: " + newName);
 		}
 	}
 
-	private static String key(File root) throws IOException {
+	private static String key (File root) throws IOException {
 		return root.getCanonicalPath();
 	}
 
-	private static void copyProjectTree(File sourceRoot, File source, File destination) throws IOException {
+	private static void copyProjectTree (File sourceRoot, File source, File destination) throws IOException {
 		if (Paths.isSymbolicLink(source)) {
 			throw new IOException("Symbolic links are not duplicated: " + source);
 		}
@@ -269,10 +269,10 @@ public class ProjectManager {
 		}
 	}
 
-	private static boolean shouldSkip(File sourceRoot, File file) throws IOException {
+	private static boolean shouldSkip (File sourceRoot, File file) throws IOException {
 		String name = file.getName();
-		if (file.isDirectory() && (name.equals("build") || name.equals(".gradle") || name.equals(".first2d")
-				|| name.equals(".git") || name.equals("out") || name.equals("dist"))) {
+		if (file.isDirectory() && (name.equals("build") || name.equals(".gradle") || name.equals(".first2d") || name.equals(".git")
+			|| name.equals("out") || name.equals("dist"))) {
 			return true;
 		}
 		if (name.endsWith(".apk") || name.endsWith(".keystore") || name.equals("local.properties")) {

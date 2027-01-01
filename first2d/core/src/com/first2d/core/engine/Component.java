@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — attachable game-object behaviour.
  ******************************************************************************/
+
 package com.first2d.core.engine;
 
 /** A component is owned by exactly one {@link GameObject}. */
@@ -8,7 +9,7 @@ public abstract class Component {
 
 	private GameObject owner;
 
-	final void attach(GameObject owner) {
+	final void attach (GameObject owner) {
 		if (this.owner != null) {
 			throw new IllegalStateException("Component is already attached");
 		}
@@ -26,7 +27,7 @@ public abstract class Component {
 		}
 	}
 
-	final void detach() {
+	final void detach () {
 		if (owner != null) {
 			GameObject previous = owner;
 			try {
@@ -37,19 +38,19 @@ public abstract class Component {
 		}
 	}
 
-	public GameObject getOwner() {
+	public GameObject getOwner () {
 		return owner;
 	}
 
-	protected void onAttach(GameObject owner) {
+	protected void onAttach (GameObject owner) {
 	}
 
-	protected void onDetach(GameObject owner) {
+	protected void onDetach (GameObject owner) {
 	}
 
-	public void update(GameContext context, float deltaTime) {
+	public void update (GameContext context, float deltaTime) {
 	}
 
-	public void dispose() {
+	public void dispose () {
 	}
 }

@@ -1,27 +1,26 @@
 /*******************************************************************************
  * FIRST2D — canonical, project-relative path utilities.
  ******************************************************************************/
+
 package com.first2d.core.files;
 
 import java.io.File;
 import java.io.IOException;
 
-/**
- * Path rules shared by the project, file, asset and archive subsystems.
+/** Path rules shared by the project, file, asset and archive subsystems.
  *
- * <p>This class deliberately uses {@link File} rather than {@code java.nio.file}
- * because the core is also used on Android API 21. All public paths are slash
- * separated and relative to a project/workspace root.
- */
+ * <p>
+ * This class deliberately uses {@link File} rather than {@code java.nio.file} because the core is also used on Android API 21.
+ * All public paths are slash separated and relative to a project/workspace root. */
 public final class Paths {
 
 	public static final int MAX_PATH_LENGTH = 4096;
 
-	private Paths() {
+	private Paths () {
 	}
 
 	/** Validates and normalises a relative path. No filesystem access is performed. */
-	public static String normalizeRelative(String path) throws IOException {
+	public static String normalizeRelative (String path) throws IOException {
 		if (path == null) {
 			throw new IOException("Path is required");
 		}
@@ -58,7 +57,7 @@ public final class Paths {
 	}
 
 	/** Resolves a path and guarantees that it remains below the canonical root. */
-	public static File resolve(File root, String relative) throws IOException {
+	public static File resolve (File root, String relative) throws IOException {
 		if (root == null) {
 			throw new IOException("Root is required");
 		}
@@ -71,12 +70,9 @@ public final class Paths {
 		return result;
 	}
 
-	/**
-	 * Resolves an existing path without following a symlink in any path segment.
-	 * The root itself may be a symlink; it is canonicalised once and used as the
-	 * trust boundary.
-	 */
-	public static File resolveExisting(File root, String relative) throws IOException {
+	/** Resolves an existing path without following a symlink in any path segment. The root itself may be a symlink; it is
+	 * canonicalised once and used as the trust boundary. */
+	public static File resolveExisting (File root, String relative) throws IOException {
 		String normalized = normalizeRelative(relative);
 		File canonicalRoot = root.getCanonicalFile();
 		File current = canonicalRoot;
@@ -93,14 +89,14 @@ public final class Paths {
 		return result;
 	}
 
-	public static boolean isInside(File root, File candidate) throws IOException {
+	public static boolean isInside (File root, File candidate) throws IOException {
 		String rootPath = root.getCanonicalPath();
 		String candidatePath = candidate.getCanonicalPath();
 		return candidatePath.equals(rootPath) || candidatePath.startsWith(rootPath + File.separator);
 	}
 
 	/** Returns a slash-separated path relative to {@code root}, or throws. */
-	public static String relative(File root, File file) throws IOException {
+	public static String relative (File root, File file) throws IOException {
 		String rootPath = root.getCanonicalPath();
 		String filePath = file.getCanonicalPath();
 		if (!isInside(root, file)) {
@@ -112,11 +108,11 @@ public final class Paths {
 		return filePath.substring(rootPath.length() + 1).replace(File.separatorChar, '/');
 	}
 
-	public static boolean isSymbolicLink(File file) throws IOException {
+	public static boolean isSymbolicLink (File file) throws IOException {
 		return file.exists() && !file.getCanonicalFile().equals(file.getAbsoluteFile());
 	}
 
-	public static void ensureDirectory(File directory) throws IOException {
+	public static void ensureDirectory (File directory) throws IOException {
 		if (directory.isDirectory()) {
 			return;
 		}
@@ -128,7 +124,7 @@ public final class Paths {
 		}
 	}
 
-	public static void deleteRecursively(File file) throws IOException {
+	public static void deleteRecursively (File file) throws IOException {
 		if (!file.exists()) {
 			return;
 		}

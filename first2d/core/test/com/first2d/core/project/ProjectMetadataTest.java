@@ -1,3 +1,4 @@
+
 package com.first2d.core.project;
 
 import static org.junit.Assert.assertEquals;
@@ -13,11 +14,10 @@ import org.junit.Test;
 public class ProjectMetadataTest {
 
 	@Test
-	public void roundTripPreservesStableIdsAndArchiveState() throws Exception {
+	public void roundTripPreservesStableIdsAndArchiveState () throws Exception {
 		ProjectMetadata metadata = new ProjectMetadata().name("Space Shooter").packageName("com.example.space")
-				.type(ProjectType.TYPE_3D).language(ProjectLanguage.JAVA).orientation(Orientation.PORTRAIT)
-				.width(1920).height(1080).target(TargetPlatform.ANDROID_DESKTOP).archived(true).createdAt(10L)
-				.modifiedAt(20L);
+			.type(ProjectType.TYPE_3D).language(ProjectLanguage.JAVA).orientation(Orientation.PORTRAIT).width(1920).height(1080)
+			.target(TargetPlatform.ANDROID_DESKTOP).archived(true).createdAt(10L).modifiedAt(20L);
 		metadata.graphics().gl(GlVersion.GL30).samples(8).vsync(false).continuousRendering(false);
 		ProjectMetadata restored = ProjectMetadata.fromJson(metadata.toJson());
 		assertEquals("Space Shooter", restored.name());
@@ -34,7 +34,7 @@ public class ProjectMetadataTest {
 	}
 
 	@Test
-	public void unknownEnumIsNotSilentlyDefaulted() throws Exception {
+	public void unknownEnumIsNotSilentlyDefaulted () throws Exception {
 		try {
 			ProjectMetadata.fromJson("{\"type\":\"HOLOGRAM\"}");
 			fail("Unknown type must be rejected");
@@ -44,7 +44,7 @@ public class ProjectMetadataTest {
 	}
 
 	@Test
-	public void incompleteSchemaOneMetadataIsRejected() throws Exception {
+	public void incompleteSchemaOneMetadataIsRejected () throws Exception {
 		try {
 			ProjectMetadata.fromJson("{\"name\":\"Incomplete\",\"package\":\"com.example.incomplete\"}");
 			fail("Missing schema and required fields must not receive silent defaults");
@@ -54,9 +54,9 @@ public class ProjectMetadataTest {
 	}
 
 	@Test
-	public void validatorReportsAllImportantErrors() {
+	public void validatorReportsAllImportantErrors () {
 		ProjectMetadata metadata = new ProjectMetadata().name("bad/name").packageName("not-a-package")
-				.language(ProjectLanguage.KOTLIN).width(100).height(721);
+			.language(ProjectLanguage.KOTLIN).width(100).height(721);
 		List<ProjectIssue> issues = new ProjectValidator().validate(metadata);
 		assertTrue(ProjectValidator.hasErrors(issues));
 		assertTrue(contains(issues, "name.invalid"));
@@ -66,7 +66,7 @@ public class ProjectMetadataTest {
 		assertTrue(contains(issues, "height.step"));
 	}
 
-	private static boolean contains(List<ProjectIssue> issues, String code) {
+	private static boolean contains (List<ProjectIssue> issues, String code) {
 		for (ProjectIssue issue : issues) {
 			if (code.equals(issue.code())) {
 				return true;

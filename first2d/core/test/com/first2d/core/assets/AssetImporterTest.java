@@ -1,3 +1,4 @@
+
 package com.first2d.core.assets;
 
 import static org.junit.Assert.assertEquals;
@@ -6,7 +7,6 @@ import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 import java.io.FileOutputStream;
-import java.nio.charset.Charset;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -14,22 +14,21 @@ import org.junit.rules.TemporaryFolder;
 
 public class AssetImporterTest {
 
-	@Rule
-	public TemporaryFolder temporary = new TemporaryFolder();
+	@Rule public TemporaryFolder temporary = new TemporaryFolder();
 
 	@Test
-	public void gltfExternalBufferAndTextureAreImported() throws Exception {
+	public void gltfExternalBufferAndTextureAreImported () throws Exception {
 		File project = temporary.newFolder("project");
 		File input = temporary.newFolder("input");
 		File models = new File(input, "models");
 		assertTrue(models.mkdirs());
 		File texture = new File(models, "textures/albedo.png");
 		assertTrue(texture.getParentFile().mkdirs());
-		write(texture, new byte[] { 1, 2, 3, 4 });
-		write(new File(models, "buffer.bin"), new byte[] { 5, 6 });
+		write(texture, new byte[] {1, 2, 3, 4});
+		write(new File(models, "buffer.bin"), new byte[] {5, 6});
 		File gltf = new File(models, "scene.gltf");
 		write(gltf, ("{\"asset\":{\"version\":\"2.0\"},\"buffers\":[{\"uri\":\"buffer.bin\"}],"
-				+ "\"images\":[{\"uri\":\"textures/albedo.png\"}]}").getBytes("UTF-8"));
+			+ "\"images\":[{\"uri\":\"textures/albedo.png\"}]}").getBytes("UTF-8"));
 
 		AssetImportResult result = new AssetImporter().importFile(project, gltf, "models");
 		assertTrue(result.missingDependencies().toString(), result.isSuccess());
@@ -39,7 +38,7 @@ public class AssetImporterTest {
 	}
 
 	@Test
-	public void missingDependencyIsReportedAsPartial() throws Exception {
+	public void missingDependencyIsReportedAsPartial () throws Exception {
 		File project = temporary.newFolder("missing-project");
 		File input = temporary.newFolder("missing-input");
 		File gltf = new File(input, "scene.gltf");
@@ -52,7 +51,7 @@ public class AssetImporterTest {
 	}
 
 	@Test
-	public void identicalImportIsDuplicateAndConflictIsAnError() throws Exception {
+	public void identicalImportIsDuplicateAndConflictIsAnError () throws Exception {
 		File project = temporary.newFolder("duplicate-project");
 		File input = temporary.newFolder("duplicate-input");
 		File source = new File(input, "note.txt");
@@ -68,7 +67,7 @@ public class AssetImporterTest {
 	}
 
 	@Test
-	public void objMtlAndTextureDependenciesAreResolved() throws Exception {
+	public void objMtlAndTextureDependenciesAreResolved () throws Exception {
 		File project = temporary.newFolder("obj-project");
 		File input = temporary.newFolder("obj-input");
 		File obj = new File(input, "mesh.obj");
@@ -77,7 +76,7 @@ public class AssetImporterTest {
 		assertTrue(texture.getParentFile().mkdirs());
 		write(obj, "mtllib mesh.mtl\nv 0 0 0\n".getBytes("UTF-8"));
 		write(mtl, "newmtl material\nmap_Kd textures/diffuse.png\n".getBytes("UTF-8"));
-		write(texture, new byte[] { 9, 9 });
+		write(texture, new byte[] {9, 9});
 		AssetImportResult result = new AssetImporter().importFile(project, obj, "models");
 		assertTrue(result.missingDependencies().toString(), result.isSuccess());
 		assertTrue(new File(project, "assets/models/mesh.mtl").isFile());
@@ -85,7 +84,7 @@ public class AssetImporterTest {
 	}
 
 	@Test
-	public void symbolicLinkDependencyIsNotFollowed() throws Exception {
+	public void symbolicLinkDependencyIsNotFollowed () throws Exception {
 		File project = temporary.newFolder("symlink-project");
 		File input = temporary.newFolder("symlink-input");
 		File actual = new File(input, "actual.mtl");
@@ -107,7 +106,7 @@ public class AssetImporterTest {
 	}
 
 	@Test
-	public void dependencyCannotEscapeSingleFileImportRoot() throws Exception {
+	public void dependencyCannotEscapeSingleFileImportRoot () throws Exception {
 		File project = temporary.newFolder("boundary-project");
 		File input = temporary.newFolder("boundary-input");
 		File outside = new File(temporary.getRoot(), "outside.mtl");
@@ -122,7 +121,7 @@ public class AssetImporterTest {
 		assertFalse(new File(project, "assets/outside.mtl").exists());
 	}
 
-	private static void write(File file, byte[] bytes) throws Exception {
+	private static void write (File file, byte[] bytes) throws Exception {
 		FileOutputStream out = new FileOutputStream(file, false);
 		try {
 			out.write(bytes);

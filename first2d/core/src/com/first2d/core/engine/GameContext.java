@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — services shared by scenes and components.
  ******************************************************************************/
+
 package com.first2d.core.engine;
 
 import com.badlogic.gdx.assets.AssetManager;
@@ -12,28 +13,28 @@ public final class GameContext {
 	private final AssetManager assets;
 	private SceneManager sceneManager;
 
-	GameContext(First2DGame game) {
+	GameContext (First2DGame game) {
 		this.game = game;
 		this.assets = new AssetManager();
 	}
 
-	public First2DGame getGame() {
+	public First2DGame getGame () {
 		return game;
 	}
 
-	public AssetManager getAssets() {
+	public AssetManager getAssets () {
 		return assets;
 	}
 
-	public SceneManager getSceneManager() {
+	public SceneManager getSceneManager () {
 		return sceneManager;
 	}
 
-	void setSceneManager(SceneManager sceneManager) {
+	void setSceneManager (SceneManager sceneManager) {
 		this.sceneManager = sceneManager;
 	}
 
-	void dispose() {
+	void dispose () {
 		assets.dispose();
 	}
 }

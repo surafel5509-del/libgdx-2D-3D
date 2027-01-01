@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — portable project ZIP export and safe import.
  ******************************************************************************/
+
 package com.first2d.core.archive;
 
 import java.io.ByteArrayOutputStream;
@@ -11,7 +12,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.Charset;
-import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
 import java.util.UUID;
@@ -31,11 +31,11 @@ public class ProjectArchive {
 	private static final long MAX_METADATA_BYTES = 1024L * 1024L;
 	private final ProjectValidator validator;
 
-	public ProjectArchive() {
+	public ProjectArchive () {
 		this(new ProjectValidator());
 	}
 
-	public ProjectArchive(ProjectValidator validator) {
+	public ProjectArchive (ProjectValidator validator) {
 		if (validator == null) {
 			throw new IllegalArgumentException("validator is required");
 		}
@@ -43,7 +43,7 @@ public class ProjectArchive {
 	}
 
 	/** Writes a new archive and replaces an existing destination only after success. */
-	public ArchiveReport exportProject(File projectRoot, File zipFile) throws IOException {
+	public ArchiveReport exportProject (File projectRoot, File zipFile) throws IOException {
 		validator.requireValid(projectRoot);
 		File root = projectRoot.getCanonicalFile();
 		File archive = zipFile.getCanonicalFile();
@@ -83,8 +83,8 @@ public class ProjectArchive {
 		}
 	}
 
-	private static void writeTree(File root, File file, File archive, File temporary, ZipOutputStream out,
-			ExportContext context) throws IOException {
+	private static void writeTree (File root, File file, File archive, File temporary, ZipOutputStream out, ExportContext context)
+		throws IOException {
 		if (Paths.isSymbolicLink(file)) {
 			throw new IOException("Symbolic links are not exported: " + file);
 		}
@@ -125,15 +125,13 @@ public class ProjectArchive {
 		}
 	}
 
-	public ArchiveReport importProject(File zipFile, File workspace) {
+	public ArchiveReport importProject (File zipFile, File workspace) {
 		return importProject(zipFile, workspace, new ImportOptions());
 	}
 
-	/**
-	 * Imports into a staging directory and returns a report rather than leaving a
-	 * partial project on validation or extraction failure.
-	 */
-	public ArchiveReport importProject(File zipFile, File workspace, ImportOptions options) {
+	/** Imports into a staging directory and returns a report rather than leaving a partial project on validation or extraction
+	 * failure. */
+	public ArchiveReport importProject (File zipFile, File workspace, ImportOptions options) {
 		ArchiveReport report = new ArchiveReport(zipFile, null, 0, 0L);
 		File stage = null;
 		try {
@@ -184,8 +182,7 @@ public class ProjectArchive {
 						context.files++;
 					}
 				}
-				File extractedRoot = metadataInfo.prefix.length() == 0 ? stage
-						: new File(stage, metadataInfo.prefix);
+				File extractedRoot = metadataInfo.prefix.length() == 0 ? stage : new File(stage, metadataInfo.prefix);
 				if (!extractedRoot.isDirectory()) {
 					report.addError("Archive does not contain the detected project directory");
 					return report;
@@ -229,7 +226,7 @@ public class ProjectArchive {
 		}
 	}
 
-	private static MetadataInfo findMetadata(ZipFile zip) throws IOException {
+	private static MetadataInfo findMetadata (ZipFile zip) throws IOException {
 		MetadataInfo result = null;
 		Enumeration<? extends ZipEntry> entries = zip.entries();
 		while (entries.hasMoreElements()) {
@@ -255,7 +252,7 @@ public class ProjectArchive {
 		return result;
 	}
 
-	private ProjectMetadata readMetadata(ZipFile zip, ZipEntry entry) throws IOException {
+	private ProjectMetadata readMetadata (ZipFile zip, ZipEntry entry) throws IOException {
 		if (entry.getSize() > MAX_METADATA_BYTES) {
 			throw new IOException("Project metadata is too large");
 		}
@@ -280,7 +277,7 @@ public class ProjectArchive {
 		}
 	}
 
-	private static void validateSingleRoot(ZipFile zip, String prefix) throws IOException {
+	private static void validateSingleRoot (ZipFile zip, String prefix) throws IOException {
 		if (prefix.length() == 0) {
 			return;
 		}
@@ -294,7 +291,7 @@ public class ProjectArchive {
 		}
 	}
 
-	private static File destinationFor(File workspace, String name, ImportOptions options) throws IOException {
+	private static File destinationFor (File workspace, String name, ImportOptions options) throws IOException {
 		File destination = new File(workspace, name);
 		if (!destination.exists()) {
 			return destination;
@@ -311,7 +308,7 @@ public class ProjectArchive {
 		return null;
 	}
 
-	private static void extractEntry(ZipFile zip, ZipEntry entry, File output, ImportContext context) throws IOException {
+	private static void extractEntry (ZipFile zip, ZipEntry entry, File output, ImportContext context) throws IOException {
 		Paths.ensureDirectory(output.getParentFile());
 		InputStream in = zip.getInputStream(entry);
 		boolean complete = false;
@@ -331,7 +328,7 @@ public class ProjectArchive {
 		}
 	}
 
-	private static long copy(InputStream in, OutputStream out, long remaining, long alreadyWritten) throws IOException {
+	private static long copy (InputStream in, OutputStream out, long remaining, long alreadyWritten) throws IOException {
 		byte[] buffer = new byte[8192];
 		int count;
 		long written = 0L;
@@ -351,7 +348,7 @@ public class ProjectArchive {
 		final ZipEntry entry;
 		final String prefix;
 
-		MetadataInfo(ZipEntry entry, String prefix) {
+		MetadataInfo (ZipEntry entry, String prefix) {
 			this.entry = entry;
 			this.prefix = prefix;
 		}
@@ -368,7 +365,7 @@ public class ProjectArchive {
 		long bytes;
 		int files;
 
-		ImportContext(long maxBytes) {
+		ImportContext (long maxBytes) {
 			this.maxBytes = maxBytes;
 		}
 	}

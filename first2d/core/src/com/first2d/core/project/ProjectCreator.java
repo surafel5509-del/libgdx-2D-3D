@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — complete project generation from validated templates.
  ******************************************************************************/
+
 package com.first2d.core.project;
 
 import java.io.ByteArrayOutputStream;
@@ -29,15 +30,15 @@ public class ProjectCreator {
 	private final TemplateSource templates;
 	private final ProjectValidator validator;
 
-	public ProjectCreator() {
+	public ProjectCreator () {
 		this(ClasspathTemplateSource.forTemplates(ProjectCreator.class.getClassLoader()));
 	}
 
-	public ProjectCreator(TemplateSource templates) {
+	public ProjectCreator (TemplateSource templates) {
 		this(templates, new ProjectValidator());
 	}
 
-	public ProjectCreator(TemplateSource templates, ProjectValidator validator) {
+	public ProjectCreator (TemplateSource templates, ProjectValidator validator) {
 		if (templates == null || validator == null) {
 			throw new IllegalArgumentException("templates and validator are required");
 		}
@@ -46,7 +47,7 @@ public class ProjectCreator {
 	}
 
 	/** @return the newly created project directory. */
-	public File create(ProjectSettings settings, File parentDirectory) throws IOException {
+	public File create (ProjectSettings settings, File parentDirectory) throws IOException {
 		List<ProjectIssue> issues = validator.validate(settings);
 		if (ProjectValidator.hasErrors(issues)) {
 			throw new ProjectException(issues);
@@ -126,13 +127,13 @@ public class ProjectCreator {
 		}
 	}
 
-	private void validateRequiredEntries(Set<String> entries, ProjectSettings settings) throws IOException {
+	private void validateRequiredEntries (Set<String> entries, ProjectSettings settings) throws IOException {
 		String packagePath = "<PACKAGE_PATH>";
-		String[] required = { "build.gradle", "settings.gradle", "gradle.properties", "README.md",
-				"core/build.gradle", "android/build.gradle", "core/src/main/java/" + packagePath + "/MainGame.java",
-				"core/src/main/java/" + packagePath + "/screens/RootScreen.java",
-				"android/src/main/AndroidManifest.xml", "android/src/main/java/" + packagePath + "/AndroidLauncher.java",
-				"android/src/main/res/values/strings.xml", "android/src/main/res/values/styles.xml" };
+		String[] required = {"build.gradle", "settings.gradle", "gradle.properties", "README.md", "core/build.gradle",
+			"android/build.gradle", "core/src/main/java/" + packagePath + "/MainGame.java",
+			"core/src/main/java/" + packagePath + "/screens/RootScreen.java", "android/src/main/AndroidManifest.xml",
+			"android/src/main/java/" + packagePath + "/AndroidLauncher.java", "android/src/main/res/values/strings.xml",
+			"android/src/main/res/values/styles.xml"};
 		for (String path : required) {
 			if (!entries.contains(path)) {
 				throw new IOException("Template " + settings.type().id() + " is missing required file: " + path);
@@ -140,7 +141,7 @@ public class ProjectCreator {
 		}
 	}
 
-	private void copyTemplateEntry(String resourcePath, File destination, ProjectSettings settings) throws IOException {
+	private void copyTemplateEntry (String resourcePath, File destination, ProjectSettings settings) throws IOException {
 		Paths.ensureDirectory(destination.getParentFile());
 		InputStream in = templates.open(resourcePath);
 		if (in == null) {
@@ -166,7 +167,7 @@ public class ProjectCreator {
 		}
 	}
 
-	private static String substitute(String text, ProjectSettings settings) {
+	private static String substitute (String text, ProjectSettings settings) {
 		Map<String, String> tokens = new HashMap<String, String>();
 		tokens.put("<PACKAGE>", settings.packageName());
 		tokens.put("<PACKAGE_PATH>", settings.packageName().replace('.', '/'));
@@ -190,7 +191,7 @@ public class ProjectCreator {
 		List<String> tokenNames = new ArrayList<String>(tokens.keySet());
 		Collections.sort(tokenNames, new Comparator<String>() {
 			@Override
-			public int compare(String a, String b) {
+			public int compare (String a, String b) {
 				return b.length() - a.length();
 			}
 		});
@@ -200,7 +201,7 @@ public class ProjectCreator {
 		return text;
 	}
 
-	private static String manifestOrientation(Orientation orientation) {
+	private static String manifestOrientation (Orientation orientation) {
 		switch (orientation) {
 		case PORTRAIT:
 			return "portrait";
@@ -212,7 +213,7 @@ public class ProjectCreator {
 		}
 	}
 
-	private static String glEsVersion(GlVersion gl) {
+	private static String glEsVersion (GlVersion gl) {
 		String hex = Integer.toHexString(gl.manifestValue());
 		StringBuilder out = new StringBuilder("0x");
 		for (int i = hex.length(); i < 8; i++) {
@@ -221,12 +222,11 @@ public class ProjectCreator {
 		return out.append(hex).toString();
 	}
 
-	private static String xml(String value) {
-		return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
-				.replace("'", "&apos;");
+	private static String xml (String value) {
+		return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&apos;");
 	}
 
-	private static boolean isText(String path) {
+	private static boolean isText (String path) {
 		String name = path.substring(path.lastIndexOf('/') + 1);
 		if (name.equals("gradlew") || name.equals("gradlew.bat")) {
 			return true;
@@ -236,20 +236,19 @@ public class ProjectCreator {
 		if (dot >= 0) {
 			extension = name.substring(dot + 1).toLowerCase();
 		}
-		return extension.equals("java") || extension.equals("gradle") || extension.equals("properties")
-				|| extension.equals("xml") || extension.equals("json") || extension.equals("md") || extension.equals("txt")
-				|| extension.equals("glsl") || extension.equals("vert") || extension.equals("frag")
-				|| extension.equals("yaml") || extension.equals("yml") || extension.equals("pro")
-				|| extension.equals("keep");
+		return extension.equals("java") || extension.equals("gradle") || extension.equals("properties") || extension.equals("xml")
+			|| extension.equals("json") || extension.equals("md") || extension.equals("txt") || extension.equals("glsl")
+			|| extension.equals("vert") || extension.equals("frag") || extension.equals("yaml") || extension.equals("yml")
+			|| extension.equals("pro") || extension.equals("keep");
 	}
 
-	private static byte[] readAll(InputStream in) throws IOException {
+	private static byte[] readAll (InputStream in) throws IOException {
 		ByteArrayOutputStream out = new ByteArrayOutputStream();
 		copy(in, out);
 		return out.toByteArray();
 	}
 
-	private static void copy(InputStream in, OutputStream out) throws IOException {
+	private static void copy (InputStream in, OutputStream out) throws IOException {
 		byte[] buffer = new byte[8192];
 		int count;
 		while ((count = in.read(buffer)) >= 0) {

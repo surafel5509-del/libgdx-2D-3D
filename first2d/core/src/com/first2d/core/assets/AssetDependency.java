@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — an external asset referenced by an imported model.
  ******************************************************************************/
+
 package com.first2d.core.assets;
 
 import java.io.File;
@@ -19,8 +20,7 @@ public final class AssetDependency {
 	private final boolean required;
 	private final String error;
 
-	public AssetDependency(Kind kind, String reference, File sourceFile, String targetPath, boolean required,
-			String error) {
+	public AssetDependency (Kind kind, String reference, File sourceFile, String targetPath, boolean required, String error) {
 		this.kind = kind;
 		this.reference = reference;
 		this.sourceFile = sourceFile;
@@ -29,37 +29,37 @@ public final class AssetDependency {
 		this.error = error;
 	}
 
-	public Kind kind() {
+	public Kind kind () {
 		return kind;
 	}
 
-	public String reference() {
+	public String reference () {
 		return reference;
 	}
 
-	public File sourceFile() {
+	public File sourceFile () {
 		return sourceFile;
 	}
 
 	/** Path relative to the project's assets directory, or empty when unresolved. */
-	public String targetPath() {
+	public String targetPath () {
 		return targetPath;
 	}
 
-	public boolean required() {
+	public boolean required () {
 		return required;
 	}
 
-	public boolean isResolved() {
+	public boolean isResolved () {
 		return sourceFile != null && sourceFile.isFile() && error == null;
 	}
 
-	public String error() {
+	public String error () {
 		return error;
 	}
 
 	@Override
-	public String toString() {
+	public String toString () {
 		return reference + " -> " + targetPath + (error == null ? "" : " (" + error + ")");
 	}
 }

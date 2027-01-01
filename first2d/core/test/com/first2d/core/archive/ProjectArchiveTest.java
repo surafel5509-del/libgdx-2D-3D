@@ -1,3 +1,4 @@
+
 package com.first2d.core.archive;
 
 import static org.junit.Assert.assertFalse;
@@ -19,14 +20,13 @@ import com.first2d.core.project.ProjectType;
 
 public class ProjectArchiveTest {
 
-	@Rule
-	public TemporaryFolder temporary = new TemporaryFolder();
+	@Rule public TemporaryFolder temporary = new TemporaryFolder();
 
 	@Test
-	public void exportImportRoundTripPreservesProject() throws Exception {
+	public void exportImportRoundTripPreservesProject () throws Exception {
 		File workspace = temporary.newFolder("archive-source");
-		File project = new ProjectCreator(new DirectoryTemplateSource(TestSupportAccess.templates())).create(
-				TestSupportAccess.settings("RoundTrip", ProjectType.TYPE_2D), workspace);
+		File project = new ProjectCreator(new DirectoryTemplateSource(TestSupportAccess.templates()))
+			.create(TestSupportAccess.settings("RoundTrip", ProjectType.TYPE_2D), workspace);
 		File zip = new File(temporary.getRoot(), "project.zip");
 		ArchiveReport exported = new ProjectArchive().exportProject(project, zip);
 		assertTrue(exported.isSuccess());
@@ -40,7 +40,7 @@ public class ProjectArchiveTest {
 	}
 
 	@Test
-	public void zipSlipIsRejectedBeforeExtraction() throws Exception {
+	public void zipSlipIsRejectedBeforeExtraction () throws Exception {
 		File zip = new File(temporary.getRoot(), "slip.zip");
 		ZipOutputStream out = new ZipOutputStream(new FileOutputStream(zip));
 		try {
@@ -57,17 +57,17 @@ public class ProjectArchiveTest {
 	}
 
 	@Test
-	public void duplicateImportCanBeRenamed() throws Exception {
+	public void duplicateImportCanBeRenamed () throws Exception {
 		File workspace = temporary.newFolder("duplicate-workspace");
-		File project = new ProjectCreator(new DirectoryTemplateSource(TestSupportAccess.templates())).create(
-				TestSupportAccess.settings("DuplicateArchive", ProjectType.TYPE_2D), workspace);
+		File project = new ProjectCreator(new DirectoryTemplateSource(TestSupportAccess.templates()))
+			.create(TestSupportAccess.settings("DuplicateArchive", ProjectType.TYPE_2D), workspace);
 		File zip = new File(temporary.getRoot(), "duplicate.zip");
 		new ProjectArchive().exportProject(project, zip);
 		File importedWorkspace = temporary.newFolder("duplicate-import");
 		ArchiveReport first = new ProjectArchive().importProject(zip, importedWorkspace);
 		assertTrue(first.errors().toString(), first.isSuccess());
 		ArchiveReport second = new ProjectArchive().importProject(zip, importedWorkspace,
-				new ImportOptions().duplicatePolicy(ImportOptions.DuplicatePolicy.RENAME));
+			new ImportOptions().duplicatePolicy(ImportOptions.DuplicatePolicy.RENAME));
 		assertTrue(second.errors().toString(), second.isSuccess());
 		assertTrue(second.projectRoot().getName().endsWith("-2"));
 	}

@@ -4,6 +4,7 @@
  * <p>Serialisation is explicit rather than reflective so the on-disk format is
  * versioned, ordered and stable across libGDX releases.
  ******************************************************************************/
+
 package com.first2d.core.project;
 
 import java.io.IOException;
@@ -39,146 +40,146 @@ public final class ProjectMetadata {
 	private String engineVersion = Version.VERSION;
 	private String first2dVersion = FIRST2D_VERSION;
 
-	public ProjectMetadata() {
+	public ProjectMetadata () {
 	}
 
-	public int schema() {
+	public int schema () {
 		return schema;
 	}
 
-	public ProjectMetadata schema(int schema) {
+	public ProjectMetadata schema (int schema) {
 		this.schema = schema;
 		return this;
 	}
 
-	public String name() {
+	public String name () {
 		return name;
 	}
 
-	public ProjectMetadata name(String name) {
+	public ProjectMetadata name (String name) {
 		this.name = name == null ? "" : name;
 		return this;
 	}
 
-	public String packageName() {
+	public String packageName () {
 		return packageName;
 	}
 
-	public ProjectMetadata packageName(String packageName) {
+	public ProjectMetadata packageName (String packageName) {
 		this.packageName = packageName == null ? "" : packageName;
 		return this;
 	}
 
-	public ProjectType type() {
+	public ProjectType type () {
 		return type;
 	}
 
-	public ProjectMetadata type(ProjectType type) {
+	public ProjectMetadata type (ProjectType type) {
 		this.type = type == null ? ProjectType.TYPE_2D : type;
 		return this;
 	}
 
-	public ProjectLanguage language() {
+	public ProjectLanguage language () {
 		return language;
 	}
 
-	public ProjectMetadata language(ProjectLanguage language) {
+	public ProjectMetadata language (ProjectLanguage language) {
 		this.language = language == null ? ProjectLanguage.JAVA : language;
 		return this;
 	}
 
-	public Orientation orientation() {
+	public Orientation orientation () {
 		return orientation;
 	}
 
-	public ProjectMetadata orientation(Orientation orientation) {
+	public ProjectMetadata orientation (Orientation orientation) {
 		this.orientation = orientation == null ? Orientation.LANDSCAPE : orientation;
 		return this;
 	}
 
-	public int width() {
+	public int width () {
 		return width;
 	}
 
-	public ProjectMetadata width(int width) {
+	public ProjectMetadata width (int width) {
 		this.width = width;
 		return this;
 	}
 
-	public int height() {
+	public int height () {
 		return height;
 	}
 
-	public ProjectMetadata height(int height) {
+	public ProjectMetadata height (int height) {
 		this.height = height;
 		return this;
 	}
 
-	public GraphicsConfig graphics() {
+	public GraphicsConfig graphics () {
 		return graphics;
 	}
 
-	public ProjectMetadata graphics(GraphicsConfig graphics) {
+	public ProjectMetadata graphics (GraphicsConfig graphics) {
 		this.graphics = graphics == null ? new GraphicsConfig() : graphics;
 		return this;
 	}
 
-	public TargetPlatform target() {
+	public TargetPlatform target () {
 		return target;
 	}
 
-	public ProjectMetadata target(TargetPlatform target) {
+	public ProjectMetadata target (TargetPlatform target) {
 		this.target = target == null ? TargetPlatform.ANDROID : target;
 		return this;
 	}
 
-	public boolean archived() {
+	public boolean archived () {
 		return archived;
 	}
 
-	public ProjectMetadata archived(boolean archived) {
+	public ProjectMetadata archived (boolean archived) {
 		this.archived = archived;
 		return this;
 	}
 
-	public long createdAt() {
+	public long createdAt () {
 		return createdAt;
 	}
 
-	public ProjectMetadata createdAt(long createdAt) {
+	public ProjectMetadata createdAt (long createdAt) {
 		this.createdAt = createdAt;
 		return this;
 	}
 
-	public long modifiedAt() {
+	public long modifiedAt () {
 		return modifiedAt;
 	}
 
-	public ProjectMetadata modifiedAt(long modifiedAt) {
+	public ProjectMetadata modifiedAt (long modifiedAt) {
 		this.modifiedAt = modifiedAt;
 		return this;
 	}
 
-	public String engineVersion() {
+	public String engineVersion () {
 		return engineVersion;
 	}
 
-	public ProjectMetadata engineVersion(String engineVersion) {
+	public ProjectMetadata engineVersion (String engineVersion) {
 		this.engineVersion = engineVersion == null ? Version.VERSION : engineVersion;
 		return this;
 	}
 
-	public String first2dVersion() {
+	public String first2dVersion () {
 		return first2dVersion;
 	}
 
-	public ProjectMetadata first2dVersion(String first2dVersion) {
+	public ProjectMetadata first2dVersion (String first2dVersion) {
 		this.first2dVersion = first2dVersion == null ? FIRST2D_VERSION : first2dVersion;
 		return this;
 	}
 
 	/** Returns an independent copy, including a deep copy of graphics settings. */
-	public ProjectMetadata copy() {
+	public ProjectMetadata copy () {
 		ProjectMetadata copy = new ProjectMetadata();
 		copy.schema = schema;
 		copy.name = name;
@@ -198,11 +199,11 @@ public final class ProjectMetadata {
 		return copy;
 	}
 
-	public ProjectMetadata touch() {
+	public ProjectMetadata touch () {
 		return touch(System.currentTimeMillis());
 	}
 
-	public ProjectMetadata touch(long now) {
+	public ProjectMetadata touch (long now) {
 		if (createdAt <= 0L) {
 			createdAt = now;
 		}
@@ -211,7 +212,7 @@ public final class ProjectMetadata {
 	}
 
 	/** Serialises to standards-compliant JSON using libGDX' JsonWriter. */
-	public String toJson() throws IOException {
+	public String toJson () throws IOException {
 		if (type == null || language == null || orientation == null || target == null || graphics == null) {
 			throw new IOException("Cannot serialise incomplete project metadata");
 		}
@@ -247,7 +248,7 @@ public final class ProjectMetadata {
 		return out.toString();
 	}
 
-	public static ProjectMetadata fromJson(String json) throws IOException {
+	public static ProjectMetadata fromJson (String json) throws IOException {
 		try {
 			return fromJson(new JsonReader().parse(new StringReader(json)));
 		} catch (IOException e) {
@@ -258,7 +259,7 @@ public final class ProjectMetadata {
 	}
 
 	/** Parses metadata from an already parsed JSON tree. Unknown fields are ignored. */
-	public static ProjectMetadata fromJson(JsonValue root) throws IOException {
+	public static ProjectMetadata fromJson (JsonValue root) throws IOException {
 		if (root == null || !root.isObject()) {
 			throw new IOException("Project metadata is empty or not a JSON object");
 		}
@@ -325,12 +326,12 @@ public final class ProjectMetadata {
 		m.modifiedAt = root.getLong("modifiedAt", 0L);
 		m.engineVersion = root.getString("engineVersion", Version.VERSION);
 		m.first2dVersion = root.getString("first2dVersion", FIRST2D_VERSION);
-		requireFields(root, "schema", "name", "package", "type", "language", "orientation", "width", "height",
-				"graphics", "target");
+		requireFields(root, "schema", "name", "package", "type", "language", "orientation", "width", "height", "graphics",
+			"target");
 		return m;
 	}
 
-	private static void requireFields(JsonValue root, String... fields) throws IOException {
+	private static void requireFields (JsonValue root, String... fields) throws IOException {
 		for (String field : fields) {
 			JsonValue value = root.get(field);
 			if (value == null || value.isNull()) {
@@ -340,7 +341,7 @@ public final class ProjectMetadata {
 	}
 
 	@Override
-	public String toString() {
+	public String toString () {
 		return name + " (" + type.id() + ", " + packageName + ")";
 	}
 }

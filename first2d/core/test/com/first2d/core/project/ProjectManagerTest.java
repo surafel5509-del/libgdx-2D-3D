@@ -1,3 +1,4 @@
+
 package com.first2d.core.project;
 
 import static org.junit.Assert.assertEquals;
@@ -15,14 +16,13 @@ import com.first2d.core.TestSupportAccess;
 
 public class ProjectManagerTest {
 
-	@Rule
-	public TemporaryFolder temporary = new TemporaryFolder();
+	@Rule public TemporaryFolder temporary = new TemporaryFolder();
 
 	@Test
-	public void createOpenRenameDuplicateArchiveAndDelete() throws Exception {
+	public void createOpenRenameDuplicateArchiveAndDelete () throws Exception {
 		File workspace = temporary.newFolder("manager");
 		ProjectManager manager = new ProjectManager(workspace,
-				new ProjectCreator(new DirectoryTemplateSource(TestSupportAccess.templates())), new ProjectValidator());
+			new ProjectCreator(new DirectoryTemplateSource(TestSupportAccess.templates())), new ProjectValidator());
 		ProjectSession session = manager.createProject(TestSupportAccess.settings("Original", ProjectType.TYPE_2D));
 		assertTrue(session.isOpen());
 		assertEquals(1, manager.recentProjects().size());
@@ -41,7 +41,7 @@ public class ProjectManagerTest {
 	}
 
 	@Test
-	public void outsideWorkspaceProjectCannotBeDeleted() throws Exception {
+	public void outsideWorkspaceProjectCannotBeDeleted () throws Exception {
 		File workspace = temporary.newFolder("bounded-workspace");
 		File outside = temporary.newFolder("outside-project");
 		File metadata = new File(outside, "project.json");

@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — code-created game object with components.
  ******************************************************************************/
+
 package com.first2d.core.engine;
 
 import java.util.ArrayList;
@@ -16,37 +17,37 @@ public class GameObject {
 	private boolean active = true;
 	private boolean visible = true;
 
-	public GameObject(String name) {
+	public GameObject (String name) {
 		this.name = name == null ? "GameObject" : name;
 	}
 
-	public String getName() {
+	public String getName () {
 		return name;
 	}
 
-	public Transform getTransform() {
+	public Transform getTransform () {
 		return transform;
 	}
 
-	public boolean isActive() {
+	public boolean isActive () {
 		return active;
 	}
 
-	public GameObject setActive(boolean active) {
+	public GameObject setActive (boolean active) {
 		this.active = active;
 		return this;
 	}
 
-	public boolean isVisible() {
+	public boolean isVisible () {
 		return visible;
 	}
 
-	public GameObject setVisible(boolean visible) {
+	public GameObject setVisible (boolean visible) {
 		this.visible = visible;
 		return this;
 	}
 
-	public <T extends Component> T addComponent(T component) {
+	public <T extends Component> T addComponent (T component) {
 		if (component == null) {
 			throw new IllegalArgumentException("component is required");
 		}
@@ -60,7 +61,7 @@ public class GameObject {
 		return component;
 	}
 
-	public boolean removeComponent(Component component) {
+	public boolean removeComponent (Component component) {
 		if (!components.remove(component)) {
 			return false;
 		}
@@ -68,11 +69,11 @@ public class GameObject {
 		return true;
 	}
 
-	public List<Component> getComponents() {
+	public List<Component> getComponents () {
 		return Collections.unmodifiableList(components);
 	}
 
-	public void update(GameContext context, float deltaTime) {
+	public void update (GameContext context, float deltaTime) {
 		if (!active) {
 			return;
 		}
@@ -84,7 +85,7 @@ public class GameObject {
 		}
 	}
 
-	public void dispose() {
+	public void dispose () {
 		for (Component component : new ArrayList<Component>(components)) {
 			component.dispose();
 			component.detach();

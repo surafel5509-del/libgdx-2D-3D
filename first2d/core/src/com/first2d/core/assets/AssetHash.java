@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — SHA-256 helpers for duplicate detection.
  ******************************************************************************/
+
 package com.first2d.core.assets;
 
 import java.io.File;
@@ -12,10 +13,10 @@ import java.security.NoSuchAlgorithmException;
 
 final class AssetHash {
 
-	private AssetHash() {
+	private AssetHash () {
 	}
 
-	static String sha256(File file) throws IOException {
+	static String sha256 (File file) throws IOException {
 		try {
 			MessageDigest digest = MessageDigest.getInstance("SHA-256");
 			InputStream in = new FileInputStream(file);
@@ -36,7 +37,7 @@ final class AssetHash {
 		}
 	}
 
-	static String sha256(InputStream in) throws IOException {
+	static String sha256 (InputStream in) throws IOException {
 		try {
 			MessageDigest digest = MessageDigest.getInstance("SHA-256");
 			byte[] buffer = new byte[8192];
@@ -52,7 +53,7 @@ final class AssetHash {
 		}
 	}
 
-	private static String hex(byte[] bytes) {
+	private static String hex (byte[] bytes) {
 		StringBuilder out = new StringBuilder(bytes.length * 2);
 		for (byte b : bytes) {
 			out.append(Character.forDigit((b >>> 4) & 0xf, 16));

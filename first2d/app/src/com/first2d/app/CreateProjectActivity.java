@@ -1,3 +1,4 @@
+
 package com.first2d.app;
 
 import java.io.File;
@@ -33,7 +34,7 @@ public final class CreateProjectActivity extends AppCompatActivity {
 	private TextView error;
 
 	@Override
-	protected void onCreate(Bundle savedInstanceState) {
+	protected void onCreate (Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_create_project);
 		name = findViewById(R.id.project_name);
@@ -47,22 +48,22 @@ public final class CreateProjectActivity extends AppCompatActivity {
 		error = findViewById(R.id.create_error);
 		create.setOnClickListener(new View.OnClickListener() {
 			@Override
-			public void onClick(View v) {
+			public void onClick (View v) {
 				create();
 			}
 		});
 	}
 
-	private void create() {
+	private void create () {
 		final ProjectSettings settings;
 		try {
 			settings = new ProjectSettings().name(name.getText().toString().trim())
-					.packageName(packageName.getText().toString().trim())
-					.type(type.getSelectedItemPosition() == 1 ? ProjectType.TYPE_3D : ProjectType.TYPE_2D)
-					.orientation(orientation.getSelectedItemPosition() == 1 ? Orientation.PORTRAIT
-							: orientation.getSelectedItemPosition() == 2 ? Orientation.SENSOR : Orientation.LANDSCAPE)
-					.width(Integer.parseInt(width.getText().toString().trim()))
-					.height(Integer.parseInt(height.getText().toString().trim()));
+				.packageName(packageName.getText().toString().trim())
+				.type(type.getSelectedItemPosition() == 1 ? ProjectType.TYPE_3D : ProjectType.TYPE_2D)
+				.orientation(orientation.getSelectedItemPosition() == 1 ? Orientation.PORTRAIT
+					: orientation.getSelectedItemPosition() == 2 ? Orientation.SENSOR : Orientation.LANDSCAPE)
+				.width(Integer.parseInt(width.getText().toString().trim()))
+				.height(Integer.parseInt(height.getText().toString().trim()));
 		} catch (NumberFormatException e) {
 			error.setText("Width and height must be whole numbers.");
 			return;
@@ -72,12 +73,12 @@ public final class CreateProjectActivity extends AppCompatActivity {
 		error.setText("");
 		Ui.async(new Callable<File>() {
 			@Override
-			public File call() throws Exception {
+			public File call () throws Exception {
 				return ProjectRepository.get(getApplicationContext()).manager().createProject(settings).root();
 			}
 		}, new Ui.Callback<File>() {
 			@Override
-			public void onResult(File value, Throwable failure) {
+			public void onResult (File value, Throwable failure) {
 				create.setEnabled(true);
 				progress.setVisibility(View.GONE);
 				if (failure != null) {

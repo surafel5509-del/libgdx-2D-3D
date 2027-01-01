@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — an open project and its metadata snapshot.
  ******************************************************************************/
+
 package com.first2d.core.project;
 
 import java.io.File;
@@ -13,34 +14,34 @@ public final class ProjectSession {
 	private ProjectMetadata metadata;
 	private boolean open = true;
 
-	ProjectSession(File root, ProjectMetadata metadata, ProjectValidator validator) {
+	ProjectSession (File root, ProjectMetadata metadata, ProjectValidator validator) {
 		this.root = root;
 		this.metadata = metadata;
 		this.validator = validator;
 	}
 
-	public File root() {
+	public File root () {
 		return root;
 	}
 
-	public ProjectMetadata metadata() {
+	public ProjectMetadata metadata () {
 		return metadata;
 	}
 
-	public boolean isOpen() {
+	public boolean isOpen () {
 		return open;
 	}
 
-	public void reload() throws IOException {
+	public void reload () throws IOException {
 		ensureOpen();
 		metadata = validator.readMetadata(root);
 	}
 
-	public void close() {
+	public void close () {
 		open = false;
 	}
 
-	private void ensureOpen() throws IOException {
+	private void ensureOpen () throws IOException {
 		if (!open) {
 			throw new IOException("Project is closed: " + root);
 		}

@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — ZIP entry validation and extraction boundary checks.
  ******************************************************************************/
+
 package com.first2d.core.archive;
 
 import java.io.File;
@@ -17,11 +18,11 @@ public final class ZipSlipGuard {
 	public static final long DEFAULT_MAX_UNCOMPRESSED_BYTES = 512L * 1024L * 1024L;
 	public static final int DEFAULT_MAX_ENTRIES = 10000;
 
-	private ZipSlipGuard() {
+	private ZipSlipGuard () {
 	}
 
 	/** Validates and normalises one ZIP entry name; directory trailing '/' is retained. */
-	public static String validateEntryName(String name) throws IOException {
+	public static String validateEntryName (String name) throws IOException {
 		if (name == null || name.length() == 0 || name.indexOf('\0') >= 0 || name.indexOf('\\') >= 0) {
 			throw new IOException("Unsafe ZIP entry name: " + name);
 		}
@@ -55,7 +56,7 @@ public final class ZipSlipGuard {
 		return out.toString();
 	}
 
-	public static File resolve(File destinationRoot, String entryName) throws IOException {
+	public static File resolve (File destinationRoot, String entryName) throws IOException {
 		String normalized = validateEntryName(entryName);
 		if (normalized.endsWith("/")) {
 			normalized = normalized.substring(0, normalized.length() - 1);
@@ -64,7 +65,7 @@ public final class ZipSlipGuard {
 	}
 
 	/** Audits every entry before extraction, including known uncompressed sizes. */
-	public static void validateZip(ZipFile zip, long maxUncompressedBytes, int maxEntries) throws IOException {
+	public static void validateZip (ZipFile zip, long maxUncompressedBytes, int maxEntries) throws IOException {
 		Enumeration<? extends ZipEntry> entries = zip.entries();
 		long total = 0L;
 		int count = 0;
@@ -77,8 +78,7 @@ public final class ZipSlipGuard {
 			}
 			if (!entry.isDirectory()) {
 				if (entry.getSize() < 0L) {
-					throw new IOException("ZIP entry has no reliable size; extraction will enforce the cap: "
-							+ entry.getName());
+					throw new IOException("ZIP entry has no reliable size; extraction will enforce the cap: " + entry.getName());
 				}
 				// Subtract instead of adding first: a malicious ZipEntry can
 				// report a size near Long.MAX_VALUE without overflowing total.
@@ -91,20 +91,20 @@ public final class ZipSlipGuard {
 	}
 
 	/** Build-cache and secret files are not exported or imported. */
-	public static boolean isExcluded(String relativePath) {
+	public static boolean isExcluded (String relativePath) {
 		try {
 			String path = Paths.normalizeRelative(relativePath);
 			String[] segments = path.split("/");
 			for (String segment : segments) {
-				if (segment.equals("build") || segment.equals(".gradle") || segment.equals(".first2d")
-						|| segment.equals(".git") || segment.equals("out") || segment.equals("dist")) {
+				if (segment.equals("build") || segment.equals(".gradle") || segment.equals(".first2d") || segment.equals(".git")
+					|| segment.equals("out") || segment.equals("dist")) {
 					return true;
 				}
 			}
 			String name = path.substring(path.lastIndexOf('/') + 1);
-			return name.equals(".DS_Store") || name.equals("Thumbs.db") || name.equals("local.properties")
-					|| name.endsWith(".apk") || name.endsWith(".keystore") || name.endsWith(".jks")
-					|| name.endsWith(".class") || name.endsWith(".tmp") || path.equals("first2d/history.log");
+			return name.equals(".DS_Store") || name.equals("Thumbs.db") || name.equals("local.properties") || name.endsWith(".apk")
+				|| name.endsWith(".keystore") || name.endsWith(".jks") || name.endsWith(".class") || name.endsWith(".tmp")
+				|| path.equals("first2d/history.log");
 		} catch (IOException e) {
 			return true;
 		}

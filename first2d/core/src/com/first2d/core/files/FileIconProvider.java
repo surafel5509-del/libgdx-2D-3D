@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — extension-based file icon metadata.
  ******************************************************************************/
+
 package com.first2d.core.files;
 
 import java.util.Collections;
@@ -8,11 +9,8 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Maps extensions to a stable icon kind and colour. The Android UI chooses the
- * corresponding vector drawable; this class contains no Android dependency and
- * therefore remains testable on the JVM.
- */
+/** Maps extensions to a stable icon kind and colour. The Android UI chooses the corresponding vector drawable; this class
+ * contains no Android dependency and therefore remains testable on the JVM. */
 public final class FileIconProvider {
 
 	public enum Kind {
@@ -24,21 +22,21 @@ public final class FileIconProvider {
 		private final String colour;
 		private final String label;
 
-		Icon(Kind kind, String colour, String label) {
+		Icon (Kind kind, String colour, String label) {
 			this.kind = kind;
 			this.colour = colour;
 			this.label = label;
 		}
 
-		public Kind kind() {
+		public Kind kind () {
 			return kind;
 		}
 
-		public String colour() {
+		public String colour () {
 			return colour;
 		}
 
-		public String label() {
+		public String label () {
 			return label;
 		}
 	}
@@ -61,17 +59,17 @@ public final class FileIconProvider {
 		ICONS = Collections.unmodifiableMap(icons);
 	}
 
-	private FileIconProvider() {
+	private FileIconProvider () {
 	}
 
-	private static void register(Map<String, Icon> icons, Kind kind, String colour, String label, String... extensions) {
+	private static void register (Map<String, Icon> icons, Kind kind, String colour, String label, String... extensions) {
 		Icon icon = new Icon(kind, colour, label);
 		for (String extension : extensions) {
 			icons.put(extension, icon);
 		}
 	}
 
-	public static Icon iconFor(String path) {
+	public static Icon iconFor (String path) {
 		String name = path == null ? "" : path;
 		int slash = Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\'));
 		name = name.substring(slash + 1);
@@ -81,7 +79,7 @@ public final class FileIconProvider {
 		return icon == null ? new Icon(Kind.UNKNOWN, "#9AA0A6", "File") : icon;
 	}
 
-	public static Icon iconFor(FileEntry entry) {
+	public static Icon iconFor (FileEntry entry) {
 		return iconFor(entry.path());
 	}
 }

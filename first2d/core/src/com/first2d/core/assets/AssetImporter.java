@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — dependency-aware asset import into a project's assets directory.
  ******************************************************************************/
+
 package com.first2d.core.assets;
 
 import java.io.File;
@@ -18,44 +19,40 @@ import java.util.Set;
 import java.util.UUID;
 
 import com.first2d.core.files.Paths;
-import com.first2d.core.assets.AssetDependency.Kind;
 
-/**
- * Copies files into {@code assets/} and resolves model dependencies. A partial
- * result is returned when a required dependency is missing; the caller must
- * show that result instead of treating the import as complete.
- */
+/** Copies files into {@code assets/} and resolves model dependencies. A partial result is returned when a required dependency is
+ * missing; the caller must show that result instead of treating the import as complete. */
 public class AssetImporter {
 
 	private final AssetDependencyResolver resolver;
 
-	public AssetImporter() {
+	public AssetImporter () {
 		this(new AssetDependencyResolver());
 	}
 
-	public AssetImporter(AssetDependencyResolver resolver) {
+	public AssetImporter (AssetDependencyResolver resolver) {
 		if (resolver == null) {
 			throw new IllegalArgumentException("resolver is required");
 		}
 		this.resolver = resolver;
 	}
 
-	public AssetImportResult importFile(File projectRoot, File source, String targetDirectory) throws IOException {
+	public AssetImportResult importFile (File projectRoot, File source, String targetDirectory) throws IOException {
 		return importFiles(projectRoot, Collections.singletonList(source), targetDirectory);
 	}
 
-	public AssetImportResult importFolder(File projectRoot, File sourceFolder, String targetDirectory) throws IOException {
+	public AssetImportResult importFolder (File projectRoot, File sourceFolder, String targetDirectory) throws IOException {
 		return importFiles(projectRoot, Collections.singletonList(sourceFolder), targetDirectory);
 	}
 
-	public AssetImportResult importFiles(File projectRoot, List<File> sources, String targetDirectory) throws IOException {
+	public AssetImportResult importFiles (File projectRoot, List<File> sources, String targetDirectory) throws IOException {
 		if (projectRoot == null || sources == null) {
 			throw new IllegalArgumentException("projectRoot and sources are required");
 		}
 		File assetsRoot = new File(projectRoot, "assets").getCanonicalFile();
 		Paths.ensureDirectory(assetsRoot);
 		String base = targetDirectory == null || targetDirectory.trim().length() == 0 ? ""
-				: Paths.normalizeRelative(targetDirectory.trim());
+			: Paths.normalizeRelative(targetDirectory.trim());
 		AssetImportResult result = new AssetImportResult();
 		Set<String> plannedTargets = new HashSet<String>();
 		for (File source : sources) {
@@ -73,9 +70,8 @@ public class AssetImporter {
 					}
 				} else if (source.isFile()) {
 					File sourceRoot = source.getCanonicalFile().getParentFile();
-					importOne(projectRoot, assetsRoot,
-							new SourceAsset(source.getCanonicalFile(), source.getName(), sourceRoot), base, plannedTargets,
-							result);
+					importOne(projectRoot, assetsRoot, new SourceAsset(source.getCanonicalFile(), source.getName(), sourceRoot), base,
+						plannedTargets, result);
 				} else {
 					result.add(failed(source.getPath(), base, "Source does not exist: " + source));
 				}
@@ -87,8 +83,8 @@ public class AssetImporter {
 	}
 
 	/** Imports one content stream through a temporary file, then removes it. */
-	public AssetImportResult importStream(File projectRoot, String fileName, InputStream input, String targetDirectory)
-			throws IOException {
+	public AssetImportResult importStream (File projectRoot, String fileName, InputStream input, String targetDirectory)
+		throws IOException {
 		if (input == null) {
 			throw new IllegalArgumentException("input is required");
 		}
@@ -112,8 +108,8 @@ public class AssetImporter {
 		}
 	}
 
-	private void importOne(File projectRoot, File assetsRoot, SourceAsset source, String base, Set<String> plannedTargets,
-			AssetImportResult result) throws IOException {
+	private void importOne (File projectRoot, File assetsRoot, SourceAsset source, String base, Set<String> plannedTargets,
+		AssetImportResult result) throws IOException {
 		String target = join(base, source.relativePath);
 		final String normalizedTarget;
 		try {
@@ -142,8 +138,8 @@ public class AssetImporter {
 			result.addWarning(type.toUpperCase(Locale.US) + " was copied as data; no runtime importer is implemented");
 		}
 		if (copied.status == AssetFileResult.Status.FAILED) {
-			result.add(new AssetFileResult(source.file.getPath(), normalizedTarget, copied.status, copied.size, type,
-					copied.hash, copied.message));
+			result.add(new AssetFileResult(source.file.getPath(), normalizedTarget, copied.status, copied.size, type, copied.hash,
+				copied.message));
 			return;
 		}
 
@@ -153,9 +149,8 @@ public class AssetImporter {
 				dependencies = resolver.resolve(source.file, normalizedTarget, source.sourceRoot);
 			} catch (IOException e) {
 				result.setPartial(true);
-				result.add(new AssetFileResult(source.file.getPath(), normalizedTarget,
-						AssetFileResult.Status.MISSING_DEPENDENCY, copied.size, type, copied.hash,
-						"Could not read model dependencies: " + e.getMessage()));
+				result.add(new AssetFileResult(source.file.getPath(), normalizedTarget, AssetFileResult.Status.MISSING_DEPENDENCY,
+					copied.size, type, copied.hash, "Could not read model dependencies: " + e.getMessage()));
 				return;
 			}
 		}
@@ -171,15 +166,15 @@ public class AssetImporter {
 				File dependencyDestination = Paths.resolve(assetsRoot, dependency.targetPath());
 				CopyOutcome dependencyCopy = copyIfNeeded(dependency.sourceFile(), dependencyDestination);
 				String dependencyType = extension(dependency.sourceFile().getName());
-				result.add(new AssetFileResult(dependency.sourceFile().getPath(), dependency.targetPath(),
-						dependencyCopy.status, dependencyCopy.size, dependencyType.length() == 0 ? "unknown" : dependencyType,
-						dependencyCopy.hash, dependencyCopy.message));
+				result.add(new AssetFileResult(dependency.sourceFile().getPath(), dependency.targetPath(), dependencyCopy.status,
+					dependencyCopy.size, dependencyType.length() == 0 ? "unknown" : dependencyType, dependencyCopy.hash,
+					dependencyCopy.message));
 				if (dependencyCopy.status == AssetFileResult.Status.FAILED) {
 					result.setPartial(true);
 				}
 			} catch (IOException e) {
-				result.addMissing(new AssetDependency(dependency.kind(), dependency.reference(), null,
-						dependency.targetPath(), true, e.getMessage()));
+				result.addMissing(new AssetDependency(dependency.kind(), dependency.reference(), null, dependency.targetPath(), true,
+					e.getMessage()));
 				missing = true;
 			}
 		}
@@ -188,11 +183,10 @@ public class AssetImporter {
 		if (missing) {
 			message = (message == null ? "" : message + "; ") + "One or more required dependencies are missing";
 		}
-		result.add(new AssetFileResult(source.file.getPath(), normalizedTarget, status, copied.size, type, copied.hash,
-				message));
+		result.add(new AssetFileResult(source.file.getPath(), normalizedTarget, status, copied.size, type, copied.hash, message));
 	}
 
-	private static CopyOutcome copyIfNeeded(File source, File destination) throws IOException {
+	private static CopyOutcome copyIfNeeded (File source, File destination) throws IOException {
 		if (destination.isDirectory()) {
 			return new CopyOutcome(AssetFileResult.Status.FAILED, 0L, "", "Destination is a directory");
 		}
@@ -201,10 +195,10 @@ public class AssetImporter {
 			String destinationHash = AssetHash.sha256(destination);
 			if (sourceHash.equals(destinationHash)) {
 				return new CopyOutcome(AssetFileResult.Status.DUPLICATE, destination.length(), destinationHash,
-						"Identical file already exists");
+					"Identical file already exists");
 			}
 			return new CopyOutcome(AssetFileResult.Status.FAILED, destination.length(), destinationHash,
-					"A different file already exists at this path");
+				"A different file already exists at this path");
 		}
 		if (destination.exists()) {
 			return new CopyOutcome(AssetFileResult.Status.FAILED, destination.length(), "", "Destination already exists");
@@ -232,7 +226,7 @@ public class AssetImporter {
 		}
 	}
 
-	private static void collect(File root, File file, List<SourceAsset> out) throws IOException {
+	private static void collect (File root, File file, List<SourceAsset> out) throws IOException {
 		if (Paths.isSymbolicLink(file)) {
 			throw new IOException("Symbolic links are not imported: " + file);
 		}
@@ -249,25 +243,25 @@ public class AssetImporter {
 		}
 	}
 
-	private static boolean isModel(String name) {
+	private static boolean isModel (String name) {
 		String extension = extension(name);
 		return extension.equals("gltf") || extension.equals("glb") || extension.equals("obj") || extension.equals("mtl");
 	}
 
-	private static String extension(String name) {
+	private static String extension (String name) {
 		int dot = name.lastIndexOf('.');
 		return dot < 0 ? "" : name.substring(dot + 1).toLowerCase(Locale.US);
 	}
 
-	private static String join(String base, String relative) {
+	private static String join (String base, String relative) {
 		return base.length() == 0 ? relative : base + "/" + relative;
 	}
 
-	private static AssetFileResult failed(String source, String target, String message) {
+	private static AssetFileResult failed (String source, String target, String message) {
 		return new AssetFileResult(source, target, AssetFileResult.Status.FAILED, 0L, "unknown", "", message);
 	}
 
-	private static void copy(InputStream in, OutputStream out) throws IOException {
+	private static void copy (InputStream in, OutputStream out) throws IOException {
 		byte[] buffer = new byte[8192];
 		int count;
 		while ((count = in.read(buffer)) >= 0) {
@@ -282,7 +276,7 @@ public class AssetImporter {
 		final String relativePath;
 		final File sourceRoot;
 
-		SourceAsset(File file, String relativePath, File sourceRoot) {
+		SourceAsset (File file, String relativePath, File sourceRoot) {
 			this.file = file;
 			this.relativePath = relativePath;
 			this.sourceRoot = sourceRoot;
@@ -295,7 +289,7 @@ public class AssetImporter {
 		final String hash;
 		final String message;
 
-		CopyOutcome(AssetFileResult.Status status, long size, String hash, String message) {
+		CopyOutcome (AssetFileResult.Status status, long size, String hash, String message) {
 			this.status = status;
 			this.size = size;
 			this.hash = hash;

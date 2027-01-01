@@ -1,10 +1,10 @@
 /*******************************************************************************
  * FIRST2D — append-only audit journal for destructive file operations.
  ******************************************************************************/
+
 package com.first2d.core.files;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.RandomAccessFile;
@@ -16,10 +16,10 @@ final class FileJournal {
 	private static final long MAX_BYTES = 1024L * 1024L;
 	private static final Charset UTF_8 = Charset.forName("UTF-8");
 
-	private FileJournal() {
+	private FileJournal () {
 	}
 
-	static void append(File root, String action, String path) throws IOException {
+	static void append (File root, String action, String path) throws IOException {
 		String safeAction = action.replace('\n', ' ').replace('\r', ' ');
 		String safePath = path.replace('\n', ' ').replace('\r', ' ');
 		File history = new File(root, PATH);
@@ -36,7 +36,7 @@ final class FileJournal {
 		}
 	}
 
-	private static void retainTail(File file, long keep) throws IOException {
+	private static void retainTail (File file, long keep) throws IOException {
 		if (keep < 0L) {
 			keep = 0L;
 		}

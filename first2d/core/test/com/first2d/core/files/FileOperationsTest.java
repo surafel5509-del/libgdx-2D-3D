@@ -1,3 +1,4 @@
+
 package com.first2d.core.files;
 
 import static org.junit.Assert.assertEquals;
@@ -15,11 +16,10 @@ import org.junit.rules.TemporaryFolder;
 
 public class FileOperationsTest {
 
-	@Rule
-	public TemporaryFolder temporary = new TemporaryFolder();
+	@Rule public TemporaryFolder temporary = new TemporaryFolder();
 
 	@Test
-	public void fileLifecycleAndSearchWork() throws Exception {
+	public void fileLifecycleAndSearchWork () throws Exception {
 		FileOperations files = new FileOperations(temporary.newFolder("project"));
 		files.createDirectory("src/main");
 		files.createFile("src/main/Main.java");
@@ -36,7 +36,7 @@ public class FileOperationsTest {
 	}
 
 	@Test
-	public void protectedMetadataRequiresForce() throws Exception {
+	public void protectedMetadataRequiresForce () throws Exception {
 		FileOperations files = new FileOperations(temporary.newFolder("protected"));
 		files.createFile("first2d/project.json");
 		try {
@@ -50,7 +50,7 @@ public class FileOperationsTest {
 	}
 
 	@Test
-	public void traversalIsRejected() throws Exception {
+	public void traversalIsRejected () throws Exception {
 		FileOperations files = new FileOperations(temporary.newFolder("safe"));
 		try {
 			files.writeText("../outside.txt", "bad");
@@ -61,7 +61,7 @@ public class FileOperationsTest {
 	}
 
 	@Test
-	public void duplicateNameIsUnique() throws Exception {
+	public void duplicateNameIsUnique () throws Exception {
 		FileOperations files = new FileOperations(temporary.newFolder("duplicates"));
 		files.createFile("a.txt");
 		files.duplicate("a.txt");

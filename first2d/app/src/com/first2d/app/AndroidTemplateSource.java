@@ -1,3 +1,4 @@
+
 package com.first2d.app;
 
 import java.io.BufferedReader;
@@ -15,7 +16,7 @@ public final class AndroidTemplateSource implements TemplateSource {
 
 	private final android.content.res.AssetManager assets;
 
-	public AndroidTemplateSource(android.content.res.AssetManager assets) {
+	public AndroidTemplateSource (android.content.res.AssetManager assets) {
 		if (assets == null) {
 			throw new IllegalArgumentException("assets is required");
 		}
@@ -23,12 +24,12 @@ public final class AndroidTemplateSource implements TemplateSource {
 	}
 
 	@Override
-	public InputStream open(String resourcePath) throws IOException {
+	public InputStream open (String resourcePath) throws IOException {
 		return assets.open("templates/" + resourcePath);
 	}
 
 	@Override
-	public List<String> list(String dirPath) throws IOException {
+	public List<String> list (String dirPath) throws IOException {
 		String directory = dirPath == null ? "" : dirPath;
 		InputStream in = assets.open("templates/index");
 		List<String> result = new ArrayList<String>();
@@ -52,7 +53,7 @@ public final class AndroidTemplateSource implements TemplateSource {
 	}
 
 	@Override
-	public String describe() {
+	public String describe () {
 		return "APK assets/templates";
 	}
 }

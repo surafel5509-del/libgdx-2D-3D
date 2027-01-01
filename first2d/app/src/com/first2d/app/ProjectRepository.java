@@ -1,3 +1,4 @@
+
 package com.first2d.app;
 
 import java.io.File;
@@ -17,25 +18,25 @@ public final class ProjectRepository {
 	private final File workspace;
 	private final ProjectManager manager;
 
-	private ProjectRepository(Context context) throws IOException {
+	private ProjectRepository (Context context) throws IOException {
 		Context app = context.getApplicationContext();
 		workspace = new File(app.getFilesDir(), "first2d-projects");
 		manager = new ProjectManager(workspace, new ProjectCreator(new AndroidTemplateSource(app.getAssets())),
-				new ProjectValidator());
+			new ProjectValidator());
 	}
 
-	public static synchronized ProjectRepository get(Context context) throws IOException {
+	public static synchronized ProjectRepository get (Context context) throws IOException {
 		if (instance == null) {
 			instance = new ProjectRepository(context);
 		}
 		return instance;
 	}
 
-	public File workspace() {
+	public File workspace () {
 		return workspace;
 	}
 
-	public ProjectManager manager() {
+	public ProjectManager manager () {
 		return manager;
 	}
 }

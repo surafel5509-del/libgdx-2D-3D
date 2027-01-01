@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — immutable file-explorer entry.
  ******************************************************************************/
+
 package com.first2d.core.files;
 
 import java.io.File;
@@ -14,7 +15,7 @@ public final class FileEntry {
 	private final long modifiedAt;
 	private final String extension;
 
-	public FileEntry(String path, boolean directory, long size, long modifiedAt) {
+	public FileEntry (String path, boolean directory, long size, long modifiedAt) {
 		this.path = path == null ? "" : path;
 		this.directory = directory;
 		this.size = size;
@@ -25,42 +26,42 @@ public final class FileEntry {
 		this.extension = dot > 0 && dot < name.length() - 1 ? name.substring(dot + 1).toLowerCase() : "";
 	}
 
-	public static FileEntry fromFile(File root, File file) {
+	public static FileEntry fromFile (File root, File file) {
 		try {
-			return new FileEntry(Paths.relative(root, file), file.isDirectory(),
-					file.isDirectory() ? 0L : file.length(), file.lastModified());
+			return new FileEntry(Paths.relative(root, file), file.isDirectory(), file.isDirectory() ? 0L : file.length(),
+				file.lastModified());
 		} catch (Exception e) {
 			throw new IllegalArgumentException("File is outside the project root: " + file, e);
 		}
 	}
 
-	public String path() {
+	public String path () {
 		return path;
 	}
 
-	public String name() {
+	public String name () {
 		int slash = path.lastIndexOf('/');
 		return slash >= 0 ? path.substring(slash + 1) : path;
 	}
 
-	public boolean isDirectory() {
+	public boolean isDirectory () {
 		return directory;
 	}
 
-	public long size() {
+	public long size () {
 		return size;
 	}
 
-	public long modifiedAt() {
+	public long modifiedAt () {
 		return modifiedAt;
 	}
 
-	public String extension() {
+	public String extension () {
 		return extension;
 	}
 
 	@Override
-	public String toString() {
+	public String toString () {
 		return path + (directory ? "/" : " (" + size + " bytes)");
 	}
 }

@@ -7,6 +7,7 @@
  * index is part of the template resources and is covered by the same tests as
  * the files themselves.
  ******************************************************************************/
+
 package com.first2d.core.project;
 
 import java.io.BufferedReader;
@@ -25,7 +26,7 @@ public class ClasspathTemplateSource implements TemplateSource {
 	private final ClassLoader classLoader;
 	private final String root;
 
-	public ClasspathTemplateSource(ClassLoader classLoader, String root) {
+	public ClasspathTemplateSource (ClassLoader classLoader, String root) {
 		if (classLoader == null || root == null || root.length() == 0) {
 			throw new IllegalArgumentException("classLoader and root are required");
 		}
@@ -33,14 +34,13 @@ public class ClasspathTemplateSource implements TemplateSource {
 		this.root = root;
 	}
 
-	public static ClasspathTemplateSource forTemplates(ClassLoader classLoader) {
+	public static ClasspathTemplateSource forTemplates (ClassLoader classLoader) {
 		return new ClasspathTemplateSource(classLoader, "templates");
 	}
 
 	@Override
-	public InputStream open(String resourcePath) throws IOException {
-		if (resourcePath == null || resourcePath.length() == 0 || resourcePath.startsWith("/")
-				|| resourcePath.contains("..")) {
+	public InputStream open (String resourcePath) throws IOException {
+		if (resourcePath == null || resourcePath.length() == 0 || resourcePath.startsWith("/") || resourcePath.contains("..")) {
 			throw new IOException("Invalid template resource path: " + resourcePath);
 		}
 		InputStream in = classLoader.getResourceAsStream(root + "/" + resourcePath);
@@ -51,7 +51,7 @@ public class ClasspathTemplateSource implements TemplateSource {
 	}
 
 	@Override
-	public List<String> list(String dirPath) throws IOException {
+	public List<String> list (String dirPath) throws IOException {
 		String directory = dirPath == null ? "" : dirPath;
 		List<String> out = new ArrayList<String>();
 		InputStream index = classLoader.getResourceAsStream(root + "/index");
@@ -83,8 +83,8 @@ public class ClasspathTemplateSource implements TemplateSource {
 		while (urls.hasMoreElements()) {
 			URL url = urls.nextElement();
 			if (!"file".equals(url.getProtocol())) {
-				throw new IOException("Cannot list templates inside " + url
-						+ ". Add the templates/index resource to the template jar.");
+				throw new IOException(
+					"Cannot list templates inside " + url + ". Add the templates/index resource to the template jar.");
 			}
 			File dir = new File(url.getPath());
 			collect(dir, directory, out);
@@ -93,7 +93,7 @@ public class ClasspathTemplateSource implements TemplateSource {
 		return out;
 	}
 
-	private void collect(File dir, String prefix, List<String> out) {
+	private void collect (File dir, String prefix, List<String> out) {
 		File[] children = dir.listFiles();
 		if (children == null) {
 			return;
@@ -109,7 +109,7 @@ public class ClasspathTemplateSource implements TemplateSource {
 	}
 
 	@Override
-	public String describe() {
+	public String describe () {
 		return "classpath " + root;
 	}
 }

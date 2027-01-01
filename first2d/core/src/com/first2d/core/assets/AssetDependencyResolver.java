@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — external dependency discovery for glTF, GLB, OBJ and MTL assets.
  ******************************************************************************/
+
 package com.first2d.core.assets;
 
 import java.io.BufferedReader;
@@ -25,30 +26,24 @@ import com.first2d.core.assets.AssetDependency.Kind;
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
 
-/**
- * Finds files referenced by a model without downloading anything. Target paths
- * are normalized relative to {@code assets/}; a reference that would escape
- * that directory is rejected. Missing and remote dependencies are returned as
- * unresolved records, never silently dropped.
- */
+/** Finds files referenced by a model without downloading anything. Target paths are normalized relative to {@code assets/}; a
+ * reference that would escape that directory is rejected. Missing and remote dependencies are returned as unresolved records,
+ * never silently dropped. */
 public class AssetDependencyResolver {
 
 	private static final Charset UTF_8 = Charset.forName("UTF-8");
 	private static final long MAX_JSON_CHUNK = 64L * 1024L * 1024L;
 
-	public List<AssetDependency> resolve(File modelFile, String modelTargetPath) throws IOException {
+	public List<AssetDependency> resolve (File modelFile, String modelTargetPath) throws IOException {
 		if (modelFile == null || !modelFile.isFile()) {
 			throw new IOException("Model file does not exist: " + modelFile);
 		}
 		return resolve(modelFile, modelTargetPath, modelFile.getCanonicalFile().getParentFile());
 	}
 
-	/**
-	 * Resolves dependencies without allowing a reference to leave the import
-	 * source tree. The source root is the imported folder, or the parent folder
-	 * for a single-file import.
-	 */
-	public List<AssetDependency> resolve(File modelFile, String modelTargetPath, File sourceRoot) throws IOException {
+	/** Resolves dependencies without allowing a reference to leave the import source tree. The source root is the imported folder,
+	 * or the parent folder for a single-file import. */
+	public List<AssetDependency> resolve (File modelFile, String modelTargetPath, File sourceRoot) throws IOException {
 		if (modelFile == null || !modelFile.isFile() || sourceRoot == null) {
 			throw new IOException("Model file and source root are required");
 		}
@@ -57,7 +52,7 @@ public class AssetDependencyResolver {
 		return new ArrayList<AssetDependency>(context.dependencies.values());
 	}
 
-	private void resolveFile(File file, String targetPath, Context context) throws IOException {
+	private void resolveFile (File file, String targetPath, Context context) throws IOException {
 		String extension = extension(file.getName());
 		if (extension.equals("gltf")) {
 			parseGltf(readText(file), file, targetPath, context);
@@ -70,7 +65,7 @@ public class AssetDependencyResolver {
 		}
 	}
 
-	private void parseGltf(String json, File owner, String ownerTarget, Context context) throws IOException {
+	private void parseGltf (String json, File owner, String ownerTarget, Context context) throws IOException {
 		JsonValue root;
 		try {
 			root = new JsonReader().parse(new StringReader(json));
@@ -84,8 +79,7 @@ public class AssetDependencyResolver {
 		addJsonArray(root.get("images"), Kind.IMAGE, owner, ownerTarget, context);
 	}
 
-	private void addJsonArray(JsonValue array, Kind kind, File owner, String ownerTarget, Context context)
-			throws IOException {
+	private void addJsonArray (JsonValue array, Kind kind, File owner, String ownerTarget, Context context) throws IOException {
 		if (array == null || !array.isArray()) {
 			return;
 		}
@@ -100,15 +94,15 @@ public class AssetDependencyResolver {
 		}
 	}
 
-	private void parseGlb(File file, String targetPath, Context context) throws IOException {
+	private void parseGlb (File file, String targetPath, Context context) throws IOException {
 		RandomAccessFile input = new RandomAccessFile(file, "r");
 		try {
 			if (input.length() < 12L) {
 				throw new IOException("GLB file is shorter than its header: " + file);
 			}
 			input.seek(0L);
-			if (input.readUnsignedByte() != 'g' || input.readUnsignedByte() != 'l'
-					|| input.readUnsignedByte() != 'T' || input.readUnsignedByte() != 'F') {
+			if (input.readUnsignedByte() != 'g' || input.readUnsignedByte() != 'l' || input.readUnsignedByte() != 'T'
+				|| input.readUnsignedByte() != 'F') {
 				throw new IOException("Invalid GLB magic: " + file);
 			}
 			long version = readLittleInt(input);
@@ -147,7 +141,7 @@ public class AssetDependencyResolver {
 		}
 	}
 
-	private static long readLittleInt(RandomAccessFile input) throws IOException {
+	private static long readLittleInt (RandomAccessFile input) throws IOException {
 		long b0 = input.readUnsignedByte();
 		long b1 = input.readUnsignedByte();
 		long b2 = input.readUnsignedByte();
@@ -155,7 +149,7 @@ public class AssetDependencyResolver {
 		return b0 | (b1 << 8) | (b2 << 16) | (b3 << 24);
 	}
 
-	private void parseObj(File file, String targetPath, Context context) throws IOException {
+	private void parseObj (File file, String targetPath, Context context) throws IOException {
 		BufferedReader reader = reader(file);
 		try {
 			String line;
@@ -178,7 +172,7 @@ public class AssetDependencyResolver {
 		}
 	}
 
-	private void parseMtl(File file, String targetPath, Context context) throws IOException {
+	private void parseMtl (File file, String targetPath, Context context) throws IOException {
 		BufferedReader reader = reader(file);
 		try {
 			String line;
@@ -194,15 +188,13 @@ public class AssetDependencyResolver {
 		}
 	}
 
-	private static boolean isTextureKeyword(String keyword) {
-		return keyword.equals("map_Kd") || keyword.equals("map_Ka") || keyword.equals("map_Ks")
-				|| keyword.equals("map_Bump") || keyword.equals("bump") || keyword.equals("map_d")
-				|| keyword.equals("map_Ns") || keyword.equals("map_Pr") || keyword.equals("map_Pm")
-				|| keyword.equals("map_Ke") || keyword.equals("map_refl");
+	private static boolean isTextureKeyword (String keyword) {
+		return keyword.equals("map_Kd") || keyword.equals("map_Ka") || keyword.equals("map_Ks") || keyword.equals("map_Bump")
+			|| keyword.equals("bump") || keyword.equals("map_d") || keyword.equals("map_Ns") || keyword.equals("map_Pr")
+			|| keyword.equals("map_Pm") || keyword.equals("map_Ke") || keyword.equals("map_refl");
 	}
 
-	private void addReference(File owner, String ownerTarget, String reference, Kind kind, Context context)
-			throws IOException {
+	private void addReference (File owner, String ownerTarget, String reference, Kind kind, Context context) throws IOException {
 		if (reference == null) {
 			return;
 		}
@@ -212,7 +204,7 @@ public class AssetDependencyResolver {
 		}
 		if (reference.matches("^[A-Za-z][A-Za-z0-9+.-]*:.*")) {
 			context.dependencies.put(reference, new AssetDependency(kind, reference, null, "", true,
-					"Remote/external URI was not downloaded; import this dependency locally"));
+				"Remote/external URI was not downloaded; import this dependency locally"));
 			return;
 		}
 		String decoded;
@@ -220,14 +212,13 @@ public class AssetDependencyResolver {
 			// Preserve literal '+' characters in file names while decoding %XX.
 			decoded = URLDecoder.decode(reference.replace("+", "%2B"), "UTF-8");
 		} catch (Exception e) {
-			context.dependencies.put(reference, new AssetDependency(kind, reference, null, "", true,
-					"Invalid percent-encoding in dependency URI"));
+			context.dependencies.put(reference,
+				new AssetDependency(kind, reference, null, "", true, "Invalid percent-encoding in dependency URI"));
 			return;
 		}
 		if (decoded.indexOf('\0') >= 0 || decoded.startsWith("/") || decoded.indexOf('\\') >= 0
-				|| decoded.matches("^[A-Za-z]:.*")) {
-			context.dependencies.put(reference, new AssetDependency(kind, reference, null, "", true,
-					"Unsafe dependency path"));
+			|| decoded.matches("^[A-Za-z]:.*")) {
+			context.dependencies.put(reference, new AssetDependency(kind, reference, null, "", true, "Unsafe dependency path"));
 			return;
 		}
 		final String target;
@@ -255,8 +246,7 @@ public class AssetDependencyResolver {
 		} catch (IOException e) {
 			error = "Could not validate dependency path: " + e.getMessage();
 		}
-		AssetDependency dependency = new AssetDependency(kind, reference, error == null ? source : null, target, true,
-				error);
+		AssetDependency dependency = new AssetDependency(kind, reference, error == null ? source : null, target, true, error);
 		AssetDependency previous = context.dependencies.get(target);
 		if (previous == null || previous.sourceFile() == null && dependency.sourceFile() != null) {
 			context.dependencies.put(target, dependency);
@@ -273,13 +263,13 @@ public class AssetDependencyResolver {
 		}
 	}
 
-	private static boolean isContainer(File file) {
+	private static boolean isContainer (File file) {
 		String extension = extension(file.getName());
 		return extension.equals("mtl") || extension.equals("obj") || extension.equals("gltf") || extension.equals("glb");
 	}
 
 	/** Checks each lexical path component before canonicalization can hide a link. */
-	private static void rejectSymbolicLinks(File owner, String reference) throws IOException {
+	private static void rejectSymbolicLinks (File owner, String reference) throws IOException {
 		File current = owner.getParentFile();
 		for (String segment : reference.split("/")) {
 			if (segment.length() == 0 || segment.equals(".")) {
@@ -299,7 +289,7 @@ public class AssetDependencyResolver {
 		}
 	}
 
-	private static String dependencyTarget(String ownerTarget, String reference) throws IOException {
+	private static String dependencyTarget (String ownerTarget, String reference) throws IOException {
 		int slash = ownerTarget.lastIndexOf('/');
 		String parent = slash < 0 ? "" : ownerTarget.substring(0, slash);
 		String combined = parent.length() == 0 ? reference : parent + "/" + reference;
@@ -333,11 +323,11 @@ public class AssetDependencyResolver {
 		return out.toString();
 	}
 
-	private static BufferedReader reader(File file) throws IOException {
+	private static BufferedReader reader (File file) throws IOException {
 		return new BufferedReader(new InputStreamReader(new FileInputStream(file), UTF_8));
 	}
 
-	private static String readText(File file) throws IOException {
+	private static String readText (File file) throws IOException {
 		StringBuilder out = new StringBuilder();
 		BufferedReader reader = reader(file);
 		try {
@@ -351,7 +341,7 @@ public class AssetDependencyResolver {
 		return out.toString();
 	}
 
-	private static List<String> tokenize(String line) {
+	private static List<String> tokenize (String line) {
 		List<String> tokens = new ArrayList<String>();
 		StringBuilder token = new StringBuilder();
 		char quote = 0;
@@ -380,7 +370,7 @@ public class AssetDependencyResolver {
 		return tokens;
 	}
 
-	private static String extension(String name) {
+	private static String extension (String name) {
 		int dot = name.lastIndexOf('.');
 		return dot < 0 ? "" : name.substring(dot + 1).toLowerCase(Locale.US);
 	}
@@ -390,7 +380,7 @@ public class AssetDependencyResolver {
 		final Map<String, AssetDependency> dependencies = new LinkedHashMap<String, AssetDependency>();
 		final Set<String> visiting = new HashSet<String>();
 
-		Context(File sourceRoot) {
+		Context (File sourceRoot) {
 			this.sourceRoot = sourceRoot;
 		}
 	}

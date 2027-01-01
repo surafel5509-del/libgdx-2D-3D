@@ -4,6 +4,7 @@
  * <p>Used by the JVM test suite and by the future {@code first2d-tools} CLI,
  * where the templates are read straight out of the source tree.
  ******************************************************************************/
+
 package com.first2d.core.project;
 
 import java.io.File;
@@ -19,7 +20,7 @@ public class DirectoryTemplateSource implements TemplateSource {
 	private final File root;
 
 	/** @param root the directory that contains {@code templates/<key>} folders. */
-	public DirectoryTemplateSource(File root) {
+	public DirectoryTemplateSource (File root) {
 		if (root == null) {
 			throw new IllegalArgumentException("root is required");
 		}
@@ -27,12 +28,12 @@ public class DirectoryTemplateSource implements TemplateSource {
 	}
 
 	@Override
-	public InputStream open(String resourcePath) throws IOException {
+	public InputStream open (String resourcePath) throws IOException {
 		return new FileInputStream(resolve(resourcePath));
 	}
 
 	@Override
-	public List<String> list(String dirPath) throws IOException {
+	public List<String> list (String dirPath) throws IOException {
 		File dir = dirPath == null || dirPath.length() == 0 ? root : new File(root, dirPath);
 		if (!dir.isDirectory()) {
 			throw new IOException("Template directory not found: " + dir.getAbsolutePath());
@@ -43,7 +44,7 @@ public class DirectoryTemplateSource implements TemplateSource {
 		return out;
 	}
 
-	private void collect(File dir, String prefix, List<String> out) {
+	private void collect (File dir, String prefix, List<String> out) {
 		File[] children = dir.listFiles();
 		if (children == null) {
 			return;
@@ -59,11 +60,11 @@ public class DirectoryTemplateSource implements TemplateSource {
 	}
 
 	@Override
-	public String describe() {
+	public String describe () {
 		return "directory " + root.getAbsolutePath();
 	}
 
-	private File resolve(String resourcePath) {
+	private File resolve (String resourcePath) {
 		if (resourcePath == null || resourcePath.length() == 0) {
 			throw new IllegalArgumentException("resourcePath is required");
 		}

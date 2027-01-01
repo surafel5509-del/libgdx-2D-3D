@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — result of a ZIP export or import.
  ******************************************************************************/
+
 package com.first2d.core.archive;
 
 import java.io.File;
@@ -17,46 +18,46 @@ public final class ArchiveReport {
 	private final List<String> errors = new ArrayList<String>();
 	private final List<String> warnings = new ArrayList<String>();
 
-	public ArchiveReport(File archive, File projectRoot, int fileCount, long byteCount) {
+	public ArchiveReport (File archive, File projectRoot, int fileCount, long byteCount) {
 		this.archive = archive;
 		this.projectRoot = projectRoot;
 		this.fileCount = fileCount;
 		this.byteCount = byteCount;
 	}
 
-	public File archive() {
+	public File archive () {
 		return archive;
 	}
 
-	public File projectRoot() {
+	public File projectRoot () {
 		return projectRoot;
 	}
 
-	public int fileCount() {
+	public int fileCount () {
 		return fileCount;
 	}
 
-	public long byteCount() {
+	public long byteCount () {
 		return byteCount;
 	}
 
-	public List<String> errors() {
+	public List<String> errors () {
 		return Collections.unmodifiableList(errors);
 	}
 
-	public List<String> warnings() {
+	public List<String> warnings () {
 		return Collections.unmodifiableList(warnings);
 	}
 
-	public void addError(String error) {
+	public void addError (String error) {
 		errors.add(error);
 	}
 
-	public void addWarning(String warning) {
+	public void addWarning (String warning) {
 		warnings.add(warning);
 	}
 
-	public boolean isSuccess() {
+	public boolean isSuccess () {
 		return errors.isEmpty();
 	}
 }

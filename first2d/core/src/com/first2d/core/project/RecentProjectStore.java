@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — persistent recent-project index.
  ******************************************************************************/
+
 package com.first2d.core.project;
 
 import java.io.File;
@@ -26,15 +27,15 @@ public final class RecentProjectStore {
 	private static final Charset UTF_8 = Charset.forName("UTF-8");
 	private final File file;
 
-	public RecentProjectStore(File workspace) {
+	public RecentProjectStore (File workspace) {
 		this.file = new File(workspace, ".first2d/recents.json");
 	}
 
-	public File file() {
+	public File file () {
 		return file;
 	}
 
-	public List<RecentProject> load() throws IOException {
+	public List<RecentProject> load () throws IOException {
 		List<RecentProject> result = new ArrayList<RecentProject>();
 		if (!file.isFile()) {
 			return result;
@@ -64,25 +65,25 @@ public final class RecentProjectStore {
 					throw new IOException("Recent-project index contains an unknown project type");
 				}
 				result.add(new RecentProject(path, item.getString("name", new File(path).getName()), type,
-						item.getLong("modifiedAt", 0L), item.getBoolean("archived", false)));
+					item.getLong("modifiedAt", 0L), item.getBoolean("archived", false)));
 			}
 		} finally {
 			in.close();
 		}
 		Collections.sort(result, new Comparator<RecentProject>() {
 			@Override
-			public int compare(RecentProject a, RecentProject b) {
+			public int compare (RecentProject a, RecentProject b) {
 				return Long.compare(b.modifiedAt(), a.modifiedAt());
 			}
 		});
 		return result;
 	}
 
-	public void save(List<RecentProject> projects) throws IOException {
+	public void save (List<RecentProject> projects) throws IOException {
 		List<RecentProject> sorted = new ArrayList<RecentProject>(projects);
 		Collections.sort(sorted, new Comparator<RecentProject>() {
 			@Override
-			public int compare(RecentProject a, RecentProject b) {
+			public int compare (RecentProject a, RecentProject b) {
 				return Long.compare(b.modifiedAt(), a.modifiedAt());
 			}
 		});
@@ -113,7 +114,7 @@ public final class RecentProjectStore {
 		writeAtomically(out.toString());
 	}
 
-	public void upsert(RecentProject project) throws IOException {
+	public void upsert (RecentProject project) throws IOException {
 		List<RecentProject> projects = load();
 		String canonical;
 		try {
@@ -136,7 +137,7 @@ public final class RecentProjectStore {
 		save(projects);
 	}
 
-	public void remove(String path) throws IOException {
+	public void remove (String path) throws IOException {
 		List<RecentProject> projects = load();
 		String canonical = new File(path).getCanonicalPath();
 		for (int i = projects.size() - 1; i >= 0; i--) {
@@ -147,7 +148,7 @@ public final class RecentProjectStore {
 		save(projects);
 	}
 
-	private void writeAtomically(String json) throws IOException {
+	private void writeAtomically (String json) throws IOException {
 		File parent = file.getParentFile();
 		if (!parent.isDirectory() && !parent.mkdirs() && !parent.isDirectory()) {
 			throw new IOException("Could not create recent-project directory: " + parent);

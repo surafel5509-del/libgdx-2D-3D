@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — aggregate result of a file/folder import.
  ******************************************************************************/
+
 package com.first2d.core.assets;
 
 import java.util.ArrayList;
@@ -14,40 +15,40 @@ public final class AssetImportResult {
 	private final List<String> warnings = new ArrayList<String>();
 	private boolean partial;
 
-	public void add(AssetFileResult result) {
+	public void add (AssetFileResult result) {
 		files.add(result);
 		if (result.status() == AssetFileResult.Status.MISSING_DEPENDENCY) {
 			partial = true;
 		}
 	}
 
-	public void addMissing(AssetDependency dependency) {
+	public void addMissing (AssetDependency dependency) {
 		missingDependencies.add(dependency);
 		partial = true;
 	}
 
-	public void addWarning(String warning) {
+	public void addWarning (String warning) {
 		warnings.add(warning);
 	}
 
-	public void setPartial(boolean partial) {
+	public void setPartial (boolean partial) {
 		this.partial = partial;
 	}
 
-	public List<AssetFileResult> files() {
+	public List<AssetFileResult> files () {
 		return Collections.unmodifiableList(files);
 	}
 
-	public List<AssetDependency> missingDependencies() {
+	public List<AssetDependency> missingDependencies () {
 		return Collections.unmodifiableList(missingDependencies);
 	}
 
-	public List<String> warnings() {
+	public List<String> warnings () {
 		return Collections.unmodifiableList(warnings);
 	}
 
 	/** True only when every required file/dependency was imported or already present. */
-	public boolean isSuccess() {
+	public boolean isSuccess () {
 		if (partial) {
 			return false;
 		}
@@ -59,11 +60,11 @@ public final class AssetImportResult {
 		return true;
 	}
 
-	public boolean isPartial() {
+	public boolean isPartial () {
 		return partial;
 	}
 
-	public int errorCount() {
+	public int errorCount () {
 		int count = missingDependencies.size();
 		for (AssetFileResult file : files) {
 			if (file.status() == AssetFileResult.Status.FAILED) {

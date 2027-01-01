@@ -1,6 +1,7 @@
 /*******************************************************************************
  * FIRST2D — result for one imported asset file.
  ******************************************************************************/
+
 package com.first2d.core.assets;
 
 public final class AssetFileResult {
@@ -17,8 +18,8 @@ public final class AssetFileResult {
 	private final String sha256;
 	private final String message;
 
-	public AssetFileResult(String sourcePath, String targetPath, Status status, long size, String type, String sha256,
-			String message) {
+	public AssetFileResult (String sourcePath, String targetPath, Status status, long size, String type, String sha256,
+		String message) {
 		this.sourcePath = sourcePath;
 		this.targetPath = targetPath;
 		this.status = status;
@@ -28,35 +29,35 @@ public final class AssetFileResult {
 		this.message = message;
 	}
 
-	public String sourcePath() {
+	public String sourcePath () {
 		return sourcePath;
 	}
 
-	public String targetPath() {
+	public String targetPath () {
 		return targetPath;
 	}
 
-	public Status status() {
+	public Status status () {
 		return status;
 	}
 
-	public long size() {
+	public long size () {
 		return size;
 	}
 
-	public String type() {
+	public String type () {
 		return type;
 	}
 
-	public String sha256() {
+	public String sha256 () {
 		return sha256;
 	}
 
-	public String message() {
+	public String message () {
 		return message;
 	}
 
-	public boolean isError() {
+	public boolean isError () {
 		return status == Status.FAILED || status == Status.MISSING_DEPENDENCY;
 	}
 }
