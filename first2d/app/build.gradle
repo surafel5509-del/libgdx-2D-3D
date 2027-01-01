@@ -54,6 +54,12 @@ android {
 			assets.srcDirs = ["assets", "../core/resources"]
 		}
 	}
+
+	// AGP otherwise ignores every dotfile. Project templates use .gitignore
+	// and .keep files, so keep the normal VCS ignores but allow dotfiles.
+	androidResources {
+		ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"
+	}
 }
 
 dependencies {

@@ -34,6 +34,29 @@ jobs:
       - name: Build FIRST2D debug APK
         run: ./gradlew :first2d:app:assembleDebug --no-daemon --stacktrace
 
+      - name: Verify packaged project templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          apk = next(Path("first2d/app/build/outputs/apk/debug").glob("*.apk"))
+          index = Path("first2d/core/resources/templates/index")
+          entries = [
+              line.strip() for line in index.read_text(encoding="utf-8").splitlines()
+              if line.strip() and not line.strip().startswith("#") and line.strip() != "index"
+          ]
+          required = ["assets/templates/index"] + ["assets/templates/" + entry for entry in entries]
+          with ZipFile(apk) as archive:
+              names = set(archive.namelist())
+              missing = [entry for entry in required if entry not in names]
+              if missing:
+                  raise SystemExit("Missing template assets:\n" + "\n".join(missing))
+              print(f"Verified {len(required)} packaged template files in {apk}")
+          PY
+
       - name: Verify non-empty APK
         shell: bash
         run: |
