@@ -7,8 +7,7 @@ on:
       - arena/d34ebfe5-libgdx-2d-3d
 
 permissions:
-  contents: write
-  actions: read
+  contents: read
 
 jobs:
   assemble-debug:
@@ -52,69 +51,3 @@ jobs:
           path: first2d/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
-
-      # Temporary transport for Arena's restricted outbound network. The blob
-      # is not committed to any branch; it lets the workspace retrieve the
-      # exact uploaded artifact through the GitHub API.
-      - name: Export uploaded artifact for workspace retrieval
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-          RUN_ID: ${{ github.run_id }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p .cache
-          artifact_id=""
-          for attempt in $(seq 1 30); do
-            artifact_id="$(gh api "repos/$REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[] | select(.name == "first2d-debug-apk") | .id' | head -n 1)"
-            if test -n "$artifact_id"; then
-              break
-            fi
-            sleep 2
-          done
-          test -n "$artifact_id"
-          gh api "repos/$REPOSITORY/actions/artifacts/$artifact_id/zip" > .cache/first2d-debug-apk.zip
-          python3 - <<'PY'
-          import base64
-          import hashlib
-          import json
-          import os
-          from io import BytesIO
-          from pathlib import Path
-          from urllib.request import Request, urlopen
-          import zipfile
-
-          archive = Path(".cache/first2d-debug-apk.zip").read_bytes()
-          with zipfile.ZipFile(BytesIO(archive)) as zipped:
-              apk_names = [name for name in zipped.namelist() if name.endswith(".apk")]
-              if len(apk_names) != 1:
-                  raise RuntimeError(f"Expected one APK, found {apk_names}")
-              apk = zipped.read(apk_names[0])
-              if not apk:
-                  raise RuntimeError("Artifact contains an empty APK")
-              print(f"ARTIFACT_APK_NAME={apk_names[0]}")
-              print(f"ARTIFACT_APK_SHA256={hashlib.sha256(apk).hexdigest()}")
-              print(f"ARTIFACT_APK_SIZE={len(apk)}")
-
-          payload = json.dumps({
-              "content": base64.b64encode(archive).decode("ascii"),
-              "encoding": "base64",
-          }).encode("utf-8")
-          request = Request(
-              f"https://api.github.com/repos/{os.environ['REPOSITORY']}/git/blobs",
-              data=payload,
-              headers={
-                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
-                  "Accept": "application/vnd.github+json",
-                  "Content-Type": "application/json",
-                  "X-GitHub-Api-Version": "2022-11-28",
-              },
-              method="POST",
-          )
-          with urlopen(request, timeout=120) as response:
-              blob = json.load(response)
-          print(f"ARTIFACT_BLOB_SHA={blob['sha']}")
-          print(f"ARTIFACT_ZIP_SHA256={hashlib.sha256(archive).hexdigest()}")
-          print(f"ARTIFACT_ZIP_SIZE={len(archive)}")
-          PY
