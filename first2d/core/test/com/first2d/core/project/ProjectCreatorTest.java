@@ -22,6 +22,7 @@ public class ProjectCreatorTest {
 		ProjectSettings settings = TestSupportAccess.settings("Demo Game", ProjectType.TYPE_2D);
 		File project = new ProjectCreator(new DirectoryTemplateSource(TestSupportAccess.templates())).create(settings, parent);
 		assertTrue(new File(project, "first2d/project.json").isFile());
+		assertTrue(new File(project, ".gitignore").isFile());
 		assertTrue(new File(project, "core/src/main/java/com/example/demo_game/MainGame.java").isFile());
 		assertTrue(new File(project, "core/src/main/java/com/example/demo_game/screens/RootScreen.java").isFile());
 		assertTrue(new File(project, "android/src/main/java/com/example/demo_game/AndroidLauncher.java").isFile());

@@ -25,7 +25,19 @@ public final class AndroidTemplateSource implements TemplateSource {
 
 	@Override
 	public InputStream open (String resourcePath) throws IOException {
-		return assets.open("templates/" + resourcePath);
+		try {
+			return assets.open("templates/" + resourcePath);
+		} catch (IOException original) {
+			// Gradle's copy defaults exclude .gitignore even when aapt's dotfile
+			// filter is disabled. Use the packaged non-hidden alias in that case;
+			// ProjectCreator still writes the logical .gitignore destination.
+			if (resourcePath == null || !resourcePath.endsWith("/.gitignore")) {
+				throw original;
+			}
+			String alias = resourcePath.substring(0, resourcePath.length() - ".gitignore".length())
+				+ "gitignore.template";
+			return assets.open("templates/" + alias);
+		}
 	}
 
 	@Override

@@ -55,8 +55,8 @@ android {
 		}
 	}
 
-	// AGP otherwise ignores every dotfile, and its !.git pattern also matches
-	// .gitignore. The template tree has no .git directory, so allow dotfiles.
+	// AGP otherwise ignores every dotfile. Allow template dotfiles here;
+	// .gitignore uses a non-hidden alias because Gradle's copy defaults exclude it.
 	androidResources {
 		ignoreAssetsPattern = "!.svn:!.ds_store:!*.scc:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"
 	}
