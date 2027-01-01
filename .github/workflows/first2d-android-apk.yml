@@ -29,8 +29,10 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          compile-sdk: 36
-          build-tools: 36.0.0
+          packages: |
+            platform-tools
+            platforms;android-36
+            build-tools;36.0.0
 
       - name: Build FIRST2D debug APK
         run: ./gradlew :first2d:app:assembleDebug --no-daemon --stacktrace
