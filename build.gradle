@@ -122,7 +122,11 @@ allprojects {
 	}
 }
 
-configure(subprojects - project(":tests:gdx-tests-android") - project(":backends:gdx-backend-android")) {
+// FIRST2D modules manage their own plugins. Exclude the whole FIRST2D
+// descendant graph, not just its parent: :first2d:runtime and :first2d:app are
+// Android modules and must never receive the blanket java-library plugin.
+def first2dProjects = subprojects.findAll { it.path == ":first2d" || it.path.startsWith(":first2d:") }
+configure(subprojects - first2dProjects - project(":tests:gdx-tests-android") - project(":backends:gdx-backend-android")) {
 	apply plugin: "java-library"
 
 	compileJava {

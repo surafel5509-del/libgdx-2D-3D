@@ -1,0 +1,11 @@
+/*******************************************************************************
+ * FIRST2D 3D engine — cameras, lighting, materials, procedural meshes, model
+ * import SPI.
+ ******************************************************************************/
+
+apply plugin: "java-library"
+
+dependencies {
+	api project(":first2d:core")
+	api project(":gdx")
+}

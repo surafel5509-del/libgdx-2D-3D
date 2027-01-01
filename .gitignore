@@ -1,4 +1,5 @@
 # Temporary Files
+.cache/
 *~
 .*.swp
 .DS_STORE

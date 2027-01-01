@@ -1,0 +1,10 @@
+/*******************************************************************************
+ * FIRST2D assets — dependency-aware AssetManager front-end.
+ ******************************************************************************/
+
+apply plugin: "java-library"
+
+dependencies {
+	api project(":first2d:core")
+	api project(":gdx")
+}

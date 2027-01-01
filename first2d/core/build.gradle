@@ -1,0 +1,27 @@
+/*******************************************************************************
+ * FIRST2D core kernel — pure JVM.
+ *
+ * Owns the on-disk project format, the template engine, file operations,
+ * asset import and the ZIP archive. It is the only module that knows where a
+ * project lives on disk, which keeps the format in one place for the app and
+ * for the future `first2d-tools` CLI.
+ ******************************************************************************/
+
+apply plugin: "java-library"
+
+sourceSets {
+	main {
+		java.srcDirs = ["src"]
+		resources.srcDirs = ["resources"]
+	}
+	test {
+		java.srcDirs = ["test"]
+	}
+}
+
+dependencies {
+	api project(":gdx")
+
+	testImplementation libraries.junit
+	testImplementation project(":backends:gdx-backend-headless")
+}

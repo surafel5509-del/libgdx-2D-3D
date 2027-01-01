@@ -41,6 +41,21 @@ versions.androidxCore = "1.17.0"
 versions.javaparser = "2.3.0"
 versions.spotless = "7.0.3"
 
+// ---------------------------------------------------------------------------
+// FIRST2D dependencies
+// ---------------------------------------------------------------------------
+versions.androidxAppcompat = "1.7.0"
+versions.androidxMaterial = "1.12.0"
+versions.androidxRecyclerview = "1.3.2"
+versions.androidxConstraintlayout = "2.2.0"
+versions.androidxLifecycle = "2.8.7"
+versions.androidxDocumentfile = "1.0.1"
+versions.androidxAnnotation = "1.9.1"
+versions.androidxSwiperefresh = "1.1.0"
+// Eclipse Compiler for Java — pure Java, runs on ART. Used by the on-device
+// build backend (Phase 7). Pinned and license-checked (EPL-2.0).
+versions.ecj = "3.33.0"
+
 libraries.compileOnly = [:]
 
 libraries.lwjgl = [
@@ -152,6 +167,26 @@ libraries.compileOnly.gwt = [
 ]
 
 libraries.junit = [
+        "junit:junit:${versions.junit}"
+]
+
+// FIRST2D IDE UI stack. Kept deliberately small: AndroidX + Material only.
+libraries.first2dAndroid = [
+        "androidx.appcompat:appcompat:${versions.androidxAppcompat}",
+        "com.google.android.material:material:${versions.androidxMaterial}",
+        "androidx.recyclerview:recyclerview:${versions.androidxRecyclerview}",
+        "androidx.constraintlayout:constraintlayout:${versions.androidxConstraintlayout}",
+        "androidx.lifecycle:lifecycle-runtime:${versions.androidxLifecycle}",
+        "androidx.documentfile:documentfile:${versions.androidxDocumentfile}",
+        "androidx.annotation:annotation:${versions.androidxAnnotation}",
+        "androidx.swiperefreshlayout:swiperefreshlayout:${versions.androidxSwiperefresh}"
+]
+
+libraries.first2dCompileOnly = [
+        "org.eclipse.jdt:ecj:${versions.ecj}"
+]
+
+libraries.first2dTest = [
         "junit:junit:${versions.junit}"
 ]
 

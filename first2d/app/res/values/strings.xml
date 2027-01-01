@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FIRST2D</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_code">Code</string>
+    <string name="nav_assets">Assets</string>
+    <string name="nav_run">Run</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_more">More</string>
+    <string name="create_project">Create New Project</string>
+    <string name="open_project">Open Project</string>
+    <string name="import_project">Import Project</string>
+    <string name="recent_projects">Recent Projects</string>
+    <string name="documentation">Documentation</string>
+    <string name="engine_information">Engine Information</string>
+    <string name="settings">Settings</string>
+    <string name="close_project">Close</string>
+    <string name="project_name_hint">Project name</string>
+    <string name="package_name_hint">Package name (for example com.example.game)</string>
+    <string name="width_hint">Width (multiple of 16)</string>
+    <string name="height_hint">Height (multiple of 16)</string>
+    <string name="project_type">Project type</string>
+    <string name="orientation">Orientation</string>
+    <string name="create">Create</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="up">Up</string>
+    <string name="new_file">New File</string>
+    <string name="new_folder">New Folder</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="import_asset">Import Asset</string>
+    <string name="open">Open</string>
+    <string name="archive">Archive</string>
+    <string name="unarchive">Unarchive</string>
+    <string name="no_project">Open a project to use Files, Code and Assets.</string>
+    <string name="runtime_pending">The separate-process game runner is not part of this Phase 1 build. No preview or build success is claimed.</string>
+    <string name="workspace">Workspace</string>
+    <string name="engine_version">Engine</string>
+    <string name="delete_protected_title">Delete protected project file?</string>
+    <string name="delete_protected_message">This is an essential FIRST2D project file. Delete it anyway?</string>
+    <string name="error_title">FIRST2D error</string>
+    <string name="ok">OK</string>
+    <string name="project_created">Project created</string>
+    <string name="project_opened">Project opened</string>
+    <string name="file_saved">File saved</string>
+    <string name="import_complete">Import finished</string>
+    <string name="import_partial">Import finished with missing dependencies or errors</string>
+    <string name="documentation_body">FIRST2D is a code-first Android development environment built on libGDX.\n\nCreate a Java 2D or 3D project, edit its source and assets, and export a portable ZIP project. The current build includes the project kernel, templates, file operations, asset dependency discovery and ZIP round-trip support.\n\nThe game runner, full language intelligence, APK build backends and advanced 3D format importers are roadmap items. They are not represented as working features in this build.\n\nEngine foundation: libGDX 1.14.3. Java source compatibility: 8. Minimum Android API: 21.</string>
+    <string-array name="project_types">
+        <item>2D Game</item>
+        <item>3D Game</item>
+    </string-array>
+    <string-array name="orientations">
+        <item>Landscape</item>
+        <item>Portrait</item>
+        <item>Sensor</item>
+    </string-array>
+</resources>

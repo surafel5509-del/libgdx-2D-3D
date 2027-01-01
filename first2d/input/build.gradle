@@ -1,0 +1,10 @@
+/*******************************************************************************
+ * FIRST2D input — input routing, mappings, virtual gamepad.
+ ******************************************************************************/
+
+apply plugin: "java-library"
+
+dependencies {
+	api project(":first2d:core")
+	api project(":gdx")
+}

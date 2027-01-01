@@ -1,0 +1,81 @@
+/*******************************************************************************
+ * FIRST2D application — the Android IDE.
+ ******************************************************************************/
+
+buildscript {
+	dependencies {
+		classpath "com.android.tools.build:gradle:${versions.androidPlugin}"
+	}
+}
+
+apply plugin: "com.android.application"
+
+android {
+	namespace "com.first2d.app"
+	compileSdk versions.androidCompileSdk
+
+	defaultConfig {
+		applicationId "com.first2d.app"
+		minSdkVersion versions.androidMinSdk
+		targetSdkVersion versions.androidTargetSdk
+		versionCode 1
+		versionName "0.1.0"
+
+		vectorDrawables.useSupportLibrary = true
+	}
+
+	buildTypes {
+		debug {
+			debuggable true
+			// AGP supplies its normal per-user debug keystore automatically.
+			applicationIdSuffix ".debug"
+		}
+		release {
+			minifyEnabled true
+			shrinkResources true
+			// Release signing is deliberately not borrowed from the debug key.
+			// Configure a release key in a local, untracked signing setup.
+			proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+		}
+	}
+
+	compileOptions {
+		sourceCompatibility versions.java
+		targetCompatibility versions.java
+	}
+
+	sourceSets {
+		main {
+			manifest.srcFile "AndroidManifest.xml"
+			java.srcDirs = ["src"]
+			res.srcDirs = ["res"]
+			// Core resources are packaged as Android assets so the on-device
+			// template source can read the same index and files as the JVM.
+			assets.srcDirs = ["assets", "../core/resources"]
+		}
+	}
+
+	// FIRST2D is a code editor: it must keep working with large projects on
+	// devices with little heap.
+	dexOptions {
+		javaMaxHeapSize "2g"
+	}
+}
+
+dependencies {
+	implementation project(":first2d:core")
+	implementation project(":first2d:graphics-2d")
+	implementation project(":first2d:graphics-3d")
+	implementation project(":first2d:physics")
+	implementation project(":first2d:assets")
+	implementation project(":first2d:input")
+	implementation project(":first2d:runtime")
+
+	implementation project(":backends:gdx-backend-android")
+	implementation project(":extensions:gdx-box2d-parent:gdx-box2d")
+
+	implementation libraries.first2dAndroid
+	compileOnly libraries.first2dCompileOnly
+
+	androidTestImplementation libraries.junit
+}

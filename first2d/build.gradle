@@ -1,0 +1,23 @@
+/*******************************************************************************
+ * FIRST2D — shared configuration for the FIRST2D sub-projects.
+ *
+ * This file deliberately applies no plugins. Each FIRST2D module declares the
+ * plugins it needs (java-library for the pure-JVM kernel and engine modules,
+ * com.android.library / com.android.application for the Android modules) so the
+ * root build's blanket `java-library` configuration never touches Android code.
+ *
+ * See docs/FIRST2D_ARCHITECTURE.md §3.
+ ******************************************************************************/
+
+subprojects {
+	// React when a child applies a Java plugin. Checking during the parent's
+	// evaluation would run too early and silently skip this configuration.
+	afterEvaluate {
+		if (plugins.hasPlugin("java") || plugins.hasPlugin("java-library")) {
+			java {
+				sourceCompatibility = versions.java
+				targetCompatibility = versions.java
+			}
+		}
+	}
+}

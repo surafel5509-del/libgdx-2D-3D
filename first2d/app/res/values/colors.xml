@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="first2d_background">#FF101216</color>
+    <color name="first2d_surface">#FF1B1F27</color>
+    <color name="first2d_surface_variant">#FF262C36</color>
+    <color name="first2d_primary">#FF4F9CF9</color>
+    <color name="first2d_on_primary">#FF101216</color>
+    <color name="first2d_text">#FFF2F5F7</color>
+    <color name="first2d_text_secondary">#FFB0B7C3</color>
+    <color name="first2d_error">#FFFF6B6B</color>
+</resources>

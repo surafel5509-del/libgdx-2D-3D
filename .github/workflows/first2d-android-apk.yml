@@ -1,0 +1,54 @@
+name: FIRST2D Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/d34ebfe5-libgdx-2d-3d
+
+permissions:
+  contents: read
+
+jobs:
+  assemble-debug:
+    name: Build and verify FIRST2D debug APK
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          compile-sdk: 36
+          build-tools: 36.0.0
+
+      - name: Build FIRST2D debug APK
+        run: ./gradlew :first2d:app:assembleDebug --no-daemon --stacktrace
+
+      - name: Verify non-empty APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$(find first2d/app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          test -n "$apk"
+          test -s "$apk"
+          echo "Verified APK: $apk"
+          echo "APK size: $(stat -c %s "$apk") bytes"
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: first2d-debug-apk
+          path: first2d/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14

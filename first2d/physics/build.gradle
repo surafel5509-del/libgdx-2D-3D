@@ -1,0 +1,11 @@
+/*******************************************************************************
+ * FIRST2D physics — Box2D front-end.
+ ******************************************************************************/
+
+apply plugin: "java-library"
+
+dependencies {
+	api project(":first2d:core")
+	api project(":gdx")
+	api project(":extensions:gdx-box2d-parent:gdx-box2d")
+}

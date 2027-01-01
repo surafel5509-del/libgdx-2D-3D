@@ -1,0 +1,10 @@
+/*******************************************************************************
+ * FIRST2D 2D engine — programmatic drawing, procedural textures, scene runtime.
+ ******************************************************************************/
+
+apply plugin: "java-library"
+
+dependencies {
+	api project(":first2d:core")
+	api project(":gdx")
+}

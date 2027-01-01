@@ -1,0 +1,53 @@
+/*******************************************************************************
+ * FIRST2D runtime — the process that actually runs a user's game.
+ *
+ * This is an Android *library* so its Activity can be merged into a generated
+ * project's manifest as well as into the FIRST2D app. The FIRST2D app hosts the
+ * runtime in a separate process (`android:process=":game"`) so a game crash can
+ * never take the IDE down with it. See docs/FIRST2D_ARCHITECTURE.md §7.1.
+ ******************************************************************************/
+
+buildscript {
+	dependencies {
+		classpath "com.android.tools.build:gradle:${versions.androidPlugin}"
+	}
+}
+
+apply plugin: "com.android.library"
+
+android {
+	namespace "com.first2d.runtime"
+	compileSdk versions.androidCompileSdk
+
+	defaultConfig {
+		minSdkVersion versions.androidMinSdk
+		consumerProguardFiles "proguard-rules.pro"
+	}
+
+	sourceSets {
+		main {
+			manifest.srcFile "AndroidManifest.xml"
+			java.srcDirs = ["src"]
+			res.srcDirs = ["res"]
+		}
+	}
+
+	compileOptions {
+		sourceCompatibility versions.java
+		targetCompatibility versions.java
+	}
+
+	// The runtime is shipped inside FIRST2D; keep it debuggable so crash reports
+	// carry usable stacks.
+	buildTypes {
+		release {
+			minifyEnabled false
+		}
+	}
+}
+
+dependencies {
+	api project(":first2d:core")
+	api project(":backends:gdx-backend-android")
+	implementation libraries.first2dAndroid
+}
